@@ -1,0 +1,99 @@
+.state
+{
+    padding: 40px 16px;
+    color: var(--muted);
+    text-align: center;
+}
+.state-mark
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 16px;
+    background: var(--fill);
+}
+.state-icon
+{
+    width: 28px;
+    height: 28px;
+}
+.state-title
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(18px * var(--font-scale, 1));
+    line-height: 1.5;
+    font-weight: 600;
+}
+.state-text
+{
+    display: block;
+    margin-top: 8px;
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.65;
+}
+.state-retry
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    font-weight: 500;
+}
+.state-retry::after
+{
+    border: 0;
+}
+.skeleton-state
+{
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--surface);
+    text-align: left;
+}
+.skeleton-photo
+{
+    height: 104px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: var(--fill);
+}
+.skeleton-line
+{
+    width: 72%;
+    height: 16px;
+    margin: 12px 0;
+    border-radius: 6px;
+    background: var(--fill);
+}
+.skeleton-line.short
+{
+    width: 48%;
+}
+.skeleton-row
+{
+    padding: 8px 0;
+}
+.skeleton-form
+{
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+.loading-label
+{
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+}

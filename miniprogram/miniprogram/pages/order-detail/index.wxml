@@ -1,0 +1,59 @@
+<page-shell title="订单详情" back="{{true}}">
+    <view class="container order-detail-page">
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:else>
+            <view class="order-status">
+                <view class="status-heading"><view class="status-icon"><image src="/assets/icons/{{statusIcon}}.png" mode="aspectFit"></image></view><view><text class="status-caption">{{isOwner ? '租出订单' : '租入订单'}}</text><text class="status-title">{{order.statusLabel}}</text></view></view>
+                <text class="status-note">{{nextStepCopy}}</text>
+                <view class="next-action-group" wx:if="{{actionMap.accept || actionMap.acceptOrder}}"><button class="primary" data-accept="{{true}}" bindtap="acceptOrder" disabled="{{busy}}" loading="{{busy}}">确认档期并接单</button><button class="text-button" data-accept="{{false}}" bindtap="acceptOrder" disabled="{{busy}}">暂时无法提供</button></view>
+                <button wx:if="{{actionMap.pay || actionMap.payOrder}}" class="primary next-action" bindtap="payOrder" loading="{{busy}}" disabled="{{busy}}">{{isDemo ? '演示付款' : '微信支付'}} ¥{{order.payableText}}</button>
+                <button wx:if="{{actionMap.confirmInspection}}" class="primary next-action" bindtap="confirmInspection" disabled="{{busy}}" loading="{{busy}}">确认归还验收无异议</button>
+                <view wx:if="{{purposeOptions.length}}" class="handoff-task"><text class="task-label">取还凭证</text><text class="task-copy">到达交接点后，出示对应凭证，由平台人员核验。凭证限本人、单次使用，请勿转发。</text><button wx:for="{{purposeOptions}}" wx:key="purpose" class="primary credential-action" data-purpose="{{item.purpose}}" bindtap="getCredential" disabled="{{busy}}" loading="{{busy}}">生成{{item.label}}凭证</button>
+                    <view wx:if="{{credential}}" class="credential-display"><text class="small">{{credential.label}}</text><text class="credential-code" selectable="{{true}}">{{credential.code}}</text><text class="small muted">有效至 {{credential.expiresLabel}}</text><button class="text-button" bindtap="copyCredential">复制凭证</button></view>
+                </view>
+                <view class="order-time-grid"><view><text class="time-label">约定领取</text><text class="time-value">{{order.startLabel}}</text></view><view><text class="time-label">约定归还</text><text class="time-value">{{order.endLabel}}</text></view></view>
+                <text class="time-help">实际交接地点与安排以平台通知为准，双方无需直接联系。</text>
+            </view>
+            <view class="panel order-device-panel">
+                <view class="order-device"><image wx:if="{{hasEquipmentPhoto}}" class="order-device-photo" src="{{order.itemImage}}" mode="aspectFit" aria-label="{{order.itemTitle}}"></image><view wx:else class="order-photo-placeholder"><image src="/assets/icons/camera.png" mode="aspectFit"></image><text>实拍待补充</text></view><view class="device-copy"><text class="order-item-name">{{order.itemTitle}}</text><text class="device-campus">中山大学珠海校区</text></view></view>
+                <text class="order-id" selectable="{{true}}">订单编号 {{order.id}}</text>
+            </view>
+            <view class="panel fee-panel"><text class="section-title">费用明细</text>
+                <view class="summary-row"><text>租金 · {{order.quote.days}}天</text><text class="fee-value">¥{{order.rentText}}</text></view>
+                <text wx:if="{{order.pricingText}}" class="help pricing-copy">{{order.pricingText}}</text>
+                <view class="summary-row"><text>{{isOwner ? '出租人佣金' : '承租人服务费'}} · {{order.feePercent}}%</text><text class="fee-value">{{isOwner ? '− ' : '+ '}}¥{{isOwner ? order.ownerFeeText : order.borrowerFeeText}}</text></view>
+                <view class="summary-row"><text>可退押金</text><text class="fee-value">¥{{order.depositText}}</text></view>
+                <view class="summary-row fee-total"><text>{{isOwner ? '预计实收租金' : '订单应付'}}</text><text class="fee-value total-amount">¥{{isOwner ? order.ownerReceivableText : order.payableText}}</text></view>
+            </view>
+            <view class="panel fund-panel"><text class="section-title">资金进度</text>
+                <view class="summary-row"><text class="muted">支付</text><text class="fund-status">{{paymentLabel}}</text></view>
+                <view class="summary-row"><text class="muted">押金</text><text class="fund-status">{{depositLabel}}</text></view>
+                <view class="summary-row"><text class="muted">出租人结算</text><text class="fund-status">{{settlementLabel}}</text></view>
+                <text class="help">发起退款不代表已到账，资金状态以渠道结果为准。</text>
+            </view>
+            <view wx:if="{{extension}}" class="panel extension-panel"><view class="section-heading"><text class="section-title">续租申请</text><text class="badge">{{extension.statusLabel}}</text></view>
+                <view class="summary-row"><text>续租至</text><text class="fee-value">{{extension.endLabel}}</text></view>
+                <view class="summary-row"><text>新增应付</text><text class="fee-value">¥{{extension.payableText}}</text></view>
+                <view wx:if="{{actionMap.respondExtension}}" class="action-row"><button class="secondary" data-accept="{{false}}" bindtap="respondExtension" disabled="{{busy}}">拒绝续租</button><button class="primary" data-accept="{{true}}" bindtap="respondExtension" disabled="{{busy}}">同意续租</button></view>
+                <button wx:if="{{actionMap.payExtension}}" class="primary extension-pay" bindtap="payExtension" disabled="{{busy}}" loading="{{busy}}">{{isDemo ? '演示补付' : '支付续租费用'}}</button>
+            </view>
+            <button wx:if="{{actionMap.extend || actionMap.requestExtension}}" class="secondary extension-action" bindtap="toggleExtension">申请续租</button>
+            <view wx:if="{{extensionOpen}}" class="panel extension-panel"><text class="section-title">续租到什么时候</text><text class="help">至少提前12小时提出，新增租金单独分档，确认档期并补付后才生效。</text>
+                <view class="extension-date"><picker mode="date" value="{{extensionDate}}" bindchange="changeExtensionDate" aria-label="选择续租归还日期"><view class="picker-field">{{extensionDate}}</view></picker><picker mode="time" start="18:00" end="19:45" value="{{extensionTime}}" bindchange="changeExtensionTime" aria-label="选择续租归还时间"><view class="picker-field">{{extensionTime}}</view></picker></view>
+                <checkbox-group bindchange="changeExtensionAgreement"><label class="check-line"><checkbox value="yes" checked="{{extensionAgreement}}" color="#202124"/><text>我同意新增租期和续租收费规则。</text></label></checkbox-group>
+                <button class="primary" bindtap="requestExtension" disabled="{{busy}}" loading="{{busy}}">提交续租申请</button>
+            </view>
+            <view wx:if="{{order.inspectionAt}}" class="panel inspection-panel"><view class="section-heading"><text class="section-title">归还验收记录</text><text class="badge">{{inspectionLabel}}</text></view><text class="inspection-notes" selectable="{{true}}">{{order.inspectionNotes}}</text>
+                <view class="photo-grid"><image wx:for="{{order.inspectionProofFiles}}" wx:key="*this" class="photo-thumb" src="{{item}}" mode="aspectFill" data-files="{{order.inspectionProofFiles}}" data-index="{{index}}" bindtap="previewImages" aria-label="预览归还验收照片"></image></view>
+            </view>
+            <view class="order-support"><button class="secondary" bindtap="createTicket">联系平台 / 提交申诉</button><button wx:if="{{actionMap.cancel || actionMap.cancelOrder}}" class="danger-link" bindtap="cancelOrder" disabled="{{busy}}">取消订单</button></view>
+            <view wx:if="{{order.events.length}}" class="panel timeline-section"><text class="section-title">订单记录</text>
+                <view wx:for="{{order.events}}" wx:key="index" class="timeline-row"><view class="timeline-marker"><view class="timeline-dot"></view><view wx:if="{{index < order.events.length - 1}}" class="timeline-stem"></view></view><view class="timeline-copy"><text class="timeline-label">{{item.label}}</text><text class="timeline-time">{{item.timeLabel}}</text></view></view>
+            </view>
+            <view wx:if="{{isDemo}}" class="panel demo-clock"><view class="section-heading"><image src="/assets/icons/clock.png" mode="aspectFit"></image><text class="section-title">演示时间</text></view><text class="help">当前：{{demoNowLabel}}。推进后不会回退，凭证也会随时间过期。请在需要交接时重新生成凭证。</text>
+                <view class="demo-time-actions"><button class="secondary" data-target="start" bindtap="advanceDemo" disabled="{{busy}}">推进到预约领取</button><button class="secondary" data-target="end" bindtap="advanceDemo" disabled="{{busy}}">推进到预约归还</button><button class="secondary" data-hours="25" bindtap="advanceDemo" disabled="{{busy}}">推进25小时</button></view>
+            </view>
+            <button class="text-button order-rule-link" data-type="rental" bindtap="openRules">查看订单适用的租赁与收费规则</button>
+        </block>
+    </view>
+</page-shell>

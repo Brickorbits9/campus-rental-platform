@@ -1,0 +1,28 @@
+<page-shell title="校内身份认证" back="{{true}}">
+    <view class="container verification-page">
+        <empty-state variant="form" wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:else>
+            <view class="verification-intro"><text class="verification-title">同一个校园，安心租用</text><text class="muted">中山大学珠海校区 · 学生、教职工及校内工作人员均可申请</text></view>
+            <view wx:if="{{!user}}" class="panel verification-status"><image class="status-icon" src="/assets/icons/user-circle.png" mode="aspectFit"></image><text class="section-title">先登录，再完成认证</text><text class="muted">请先完成微信及手机号登录。</text><button class="primary" bindtap="login">前往登录</button></view>
+            <view wx:elif="{{user.verificationStatus === 'approved'}}" class="panel verification-status"><image class="status-icon" src="/assets/icons/check-circle.png" mode="aspectFit"></image><text class="section-title status-success">{{isDemo ? '本地浏览身份已启用' : '校内认证已通过'}}</text><text class="muted">{{isDemo ? '可体验普通页面和价格展示，未进行真实身份验证。实际预约需完成正式环境接入。' : '现在可以查看价格、发布设备和下单租赁。'}}</text></view>
+            <view wx:elif="{{user.verificationStatus === 'pending'}}" class="panel verification-status"><image class="status-icon" src="/assets/icons/clock.png" mode="aspectFit"></image><text class="section-title">认证审核中</text><text class="muted">平台会核验资料。审核结果将在平台通知中更新，期间仍可浏览设备展示。</text></view>
+            <block wx:else>
+                <view wx:if="{{user.verificationStatus === 'rejected'}}" class="verification-rejection"><image src="/assets/icons/warning-circle.png" mode="aspectFit"></image><view><text class="rejection-title">请补充认证资料</text><text class="danger">{{user.verificationReason || user.rejectionReason || '请按审核意见补充资料后重新提交。'}}</text></view></view>
+                <view class="panel verification-form">
+                    <text class="section-title">身份资料</text>
+                    <view class="form-group"><text class="form-label">姓名</text><input class="field {{fieldErrors.realName ? 'field-invalid' : ''}}" placeholder="与认证资料保持一致" value="{{realName}}" data-field="realName" bindinput="bindField" aria-label="姓名" /><text wx:if="{{fieldErrors.realName}}" class="field-error">{{fieldErrors.realName}}</text></view>
+                    <view class="form-group"><text class="form-label">校内身份</text><picker range="{{identities}}" value="{{identityIndex}}" bindchange="chooseIdentity" disabled="{{busy}}"><view class="picker-field verification-picker"><text>{{identities[identityIndex]}}</text><image src="/assets/icons/arrow-left.png" mode="aspectFit"></image></view></picker></view>
+                    <view class="form-group"><text class="form-label">年龄情况</text><picker range="{{ages}}" value="{{ageIndex}}" bindchange="chooseAge" disabled="{{busy}}"><view class="picker-field verification-picker"><text>{{ages[ageIndex]}}</text><image src="/assets/icons/arrow-left.png" mode="aspectFit"></image></view></picker></view>
+                    <view class="form-group proof-group"><text class="form-label">校内身份证明</text><text class="help">上传校园卡、学生证或工作证明，保留姓名与校内关系，遮挡无关信息。资料仅供审核人员查看。</text>
+                        <view class="photo-grid proof-grid"><image wx:for="{{proofFiles}}" wx:key="*this" class="photo-thumb" src="{{item}}" mode="aspectFill" data-files="{{proofFiles}}" data-index="{{index}}" bindtap="previewImages" aria-label="预览认证材料"></image><button wx:if="{{proofFiles.length < 3}}" class="photo-add" bindtap="chooseProof" disabled="{{busy}}" loading="{{uploading}}" aria-label="上传认证材料"><image wx:if="{{!uploading}}" src="/assets/icons/plus.png" mode="aspectFit"></image><text>{{uploading ? '上传中' : '上传材料'}}</text></button></view>
+                        <text wx:if="{{fieldErrors.proofFiles}}" class="field-error">{{fieldErrors.proofFiles}}</text><view wx:if="{{uploadFailed}}" class="upload-feedback"><text class="field-error">材料未上传成功，请重试。</text><button class="text-button" bindtap="chooseProof" disabled="{{busy}}">重新上传</button></view><text wx:if="{{uploading}}" class="help">正在上传，请稍候。</text><button wx:if="{{isDemo}}" class="text-button small" bindtap="useDemoProof" disabled="{{busy}}">使用示例材料（仅本地演示）</button>
+                    </view>
+                </view>
+                <checkbox-group wx:if="{{ageIndex === 1}}" bindchange="changeGuardian"><label class="check-line"><checkbox value="yes" checked="{{guardianConsent}}" color="#202124" /><text>我愿意配合平台核实监护同意或代理安排，完成前不进行交易。</text></label></checkbox-group><text wx:if="{{fieldErrors.guardianConsent}}" class="field-error">{{fieldErrors.guardianConsent}}</text>
+                <checkbox-group bindchange="changeConsent"><label class="check-line"><checkbox value="yes" checked="{{consent}}" color="#202124" /><text>我确认资料真实，并同意仅用于校内身份审核。</text></label></checkbox-group><text wx:if="{{fieldErrors.consent}}" class="field-error">{{fieldErrors.consent}}</text>
+                <button class="primary" disabled="{{busy}}" loading="{{busy && !uploading}}" bindtap="submit">{{uploading ? '材料上传中' : '提交认证申请'}}</button>
+            </block>
+            <button class="text-button privacy-link" data-type="privacy" bindtap="openRules">查看隐私政策</button>
+        </block>
+    </view>
+</page-shell>

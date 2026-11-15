@@ -1,0 +1,13 @@
+<button class="item-card" bindtap="selectItem" aria-label="{{item.title}}，{{verified ? '查看设备详情' : '认证后查看租金'}}">
+    <image wx:if="{{hasPhoto}}" class="item-photo" src="{{photo}}" mode="aspectFit" lazy-load="{{true}}" aria-label="{{item.title}}设备照片"></image>
+    <view wx:else class="item-placeholder"><image class="placeholder-icon" src="/assets/icons/camera.png" mode="aspectFit"></image><text>设备实拍待补充</text></view>
+    <view class="item-body">
+        <text class="item-title">{{item.title}}</text>
+        <text class="item-description">{{item.description || item.condition || '查看设备资料与配件'}}</text>
+        <view wx:if="{{verified && price !== ''}}" class="item-pricing">
+            <view class="price-block"><text class="currency">¥</text><text class="item-price">{{price}}</text><text class="unit">/ 天</text></view>
+            <view class="secondary-prices"><text wx:if="{{weeklyPrice !== ''}}">周租 ¥{{weeklyPrice}}</text><text wx:if="{{deposit !== ''}}">可退押金 ¥{{deposit}}</text></view>
+        </view>
+        <view wx:else class="item-locked"><image class="locked-icon" src="/assets/icons/shield-check.png" mode="aspectFit"></image><text>认证后查看租金</text></view>
+    </view>
+</button>

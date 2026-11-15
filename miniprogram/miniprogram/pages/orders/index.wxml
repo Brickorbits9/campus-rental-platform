@@ -1,0 +1,25 @@
+<page-shell title="租赁订单" back="{{true}}">
+    <view class="container orders-page">
+        <view class="order-roles" role="tablist" aria-label="选择租入或租出订单">
+            <button class="{{role === 'borrower' ? 'active' : ''}}" data-role="borrower" bindtap="switchRole" aria-selected="{{role === 'borrower'}}">我租入的</button>
+            <button class="{{role === 'owner' ? 'active' : ''}}" data-role="owner" bindtap="switchRole" aria-selected="{{role === 'owner'}}">我租出的</button>
+        </view>
+        <scroll-view scroll-x="{{true}}" class="order-filter-scroll" show-scrollbar="{{false}}">
+            <view class="chips"><button wx:for="{{filters}}" wx:key="id" class="chip {{status === item.id ? 'active' : ''}}" data-status="{{item.id}}" bindtap="filterStatus" aria-selected="{{status === item.id}}">{{item.label}}</button></view>
+        </scroll-view>
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:elif="{{orders.length}}">
+            <button wx:for="{{orders}}" wx:key="id" class="order-card {{item.finished ? 'finished' : ''}}" data-id="{{item.id}}" bindtap="openOrder" aria-label="{{item.itemTitle + '，' + item.statusLabel + '，查看订单'}}">
+                <view class="order-card-heading"><text class="order-status-label {{item.finished ? 'settled' : ''}}">{{item.statusLabel}}</text><text class="order-role-label">{{role === 'owner' ? '租出订单' : '租入订单'}}</text></view>
+                <view class="order-content">
+                    <image wx:if="{{item.hasEquipmentPhoto}}" class="order-image" src="{{item.itemImage}}" mode="aspectFit" aria-label="{{item.itemTitle}}"></image>
+                    <view wx:else class="order-photo-placeholder"><image src="/assets/icons/camera.png" mode="aspectFit"></image><text>实拍待补充</text></view>
+                    <view class="order-copy"><text class="order-name">{{item.itemTitle}}</text><text class="order-number">订单 {{item.id}}</text></view>
+                </view>
+                <view class="order-dates"><view><text class="date-caption">领取</text><text class="order-date">{{item.startLabel}}</text></view><view><text class="date-caption">归还</text><text class="order-date">{{item.endLabel}}</text></view></view>
+                <view class="order-total"><view class="order-total-copy"><text class="amount-caption">{{role === 'owner' ? '预计实收租金' : '订单应付'}}</text><text class="order-amount">¥{{role === 'owner' ? item.ownerReceivableText : item.payableText}}</text></view><view class="order-next"><text>{{item.nextActionLabel}}</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></view></view>
+            </button>
+        </block>
+        <empty-state wx:else title="暂无相关订单" description="你的租入、租出与履约进度会保留在这里。"></empty-state>
+    </view>
+</page-shell>

@@ -1,0 +1,4 @@
+{
+    "read": "/^public\\//.test(resource.path) || (auth != null && resource.openid == auth.openid)",
+    "write": "auth != null && resource.openid == auth.openid"
+}

@@ -1,0 +1,94 @@
+.coupon-heading
+{
+    margin-bottom: 24px;
+}
+.coupon-title
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.35;
+}
+.coupon-description
+{
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.55;
+}
+.coupon-entry
+{
+    display: grid;
+    grid-template-columns: minmax(72px, auto) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+.coupon-value
+{
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    min-width: 0;
+    padding-right: 16px;
+    border-right: 1px dashed var(--line);
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+.coupon-currency
+{
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 500;
+}
+.coupon-amount
+{
+    font-size: calc(32px * var(--font-scale, 1));
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+.coupon-details
+{
+    min-width: 0;
+}
+.coupon-name
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(18px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.45;
+}
+.coupon-condition,
+.coupon-expiry
+{
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+button.claim-button
+{
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 0;
+}
+.coupon-footnote
+{
+    margin-top: 8px;
+}
+@media (max-width: 350px)
+{
+    .coupon-entry
+    {
+        grid-template-columns: minmax(64px, auto) minmax(0, 1fr);
+        gap: 12px;
+    }
+    .coupon-value
+    {
+        padding-right: 12px;
+    }
+}

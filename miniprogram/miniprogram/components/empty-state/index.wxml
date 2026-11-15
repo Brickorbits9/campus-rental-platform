@@ -1,0 +1,7 @@
+<view wx:if="{{loading}}" class="state skeleton-state" aria-label="正在加载" aria-live="polite"><view wx:if="{{variant === 'device'}}" class="skeleton-photo"></view><view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="skeleton-row {{variant === 'form' ? 'skeleton-form' : ''}}"><view class="skeleton-line"></view><view class="skeleton-line short"></view></view><text class="loading-label">正在加载</text></view>
+<view wx:else class="state" aria-live="polite">
+    <view class="state-mark"><image class="state-icon" src="/assets/icons/{{error ? 'warning-circle' : 'package'}}.png" mode="aspectFit"></image></view>
+    <text class="state-title">{{error ? '暂时未能加载' : (title || '这里还没有记录')}}</text>
+    <text class="state-text">{{error || description || '完成操作后，可以在这里查看。'}}</text>
+    <button wx:if="{{error}}" class="state-retry" bindtap="retry" aria-label="重新加载当前内容">重新加载</button>
+</view>

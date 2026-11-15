@@ -1,0 +1,20 @@
+<page-shell title="账户设置" back="{{true}}">
+    <view class="container account-page">
+        <empty-state variant="form" wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:else>
+            <view wx:if="{{user}}">
+                <view class="account-intro"><text class="account-title">账户与隐私</text><text class="muted">管理个人资料与授权信息</text></view>
+                <view class="panel account-profile">
+                    <text class="section-title">个人资料</text>
+                    <button class="avatar-button" bindtap="chooseAvatar" disabled="{{busy}}" aria-label="修改头像"><image wx:if="{{avatar}}" class="account-avatar" src="{{avatar}}" mode="aspectFill"></image><view wx:else class="account-avatar account-avatar-placeholder"><image src="/assets/icons/user-circle.png" mode="aspectFit"></image></view><view class="avatar-copy"><text>更换头像</text><text class="muted">选择一张清楚的个人头像</text></view><image class="account-row-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+                    <view class="form-group"><text class="form-label">昵称</text><input class="field" value="{{nickname}}" data-field="nickname" bindinput="bindField" maxlength="24" placeholder="填写昵称" aria-label="昵称" /></view>
+                    <view class="account-identity"><view class="account-info-row"><text class="muted">手机号</text><text>{{user.phoneMasked || '尚未验证'}}</text></view><view class="account-info-row"><text class="muted">校内身份</text><text>{{verificationLabel}}</text></view><view wx:if="{{isDemo}}" class="account-mode"><image src="/assets/icons/clock.png" mode="aspectFit"></image><text>当前为本地浏览身份，未进行真实认证。</text></view></view>
+                    <button class="primary" bindtap="save" loading="{{busy}}" disabled="{{busy}}">保存资料</button>
+                </view>
+                <view class="panel account-privacy"><text class="section-title">资料与隐私</text><button class="menu-row account-menu-row" bindtap="exportData" disabled="{{busy}}"><text>导出我的个人数据</text><image class="account-row-arrow" src="/assets/icons/arrow-up-right.png" mode="aspectFit"></image></button><text wx:if="{{exported}}" class="help export-status">个人数据已导出至本机。</text><button class="menu-row account-menu-row" data-type="privacy" bindtap="openRules"><text>隐私保护说明</text><image class="account-row-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button><button class="menu-row account-menu-row" data-type="service" bindtap="openRules"><text>平台服务协议</text><image class="account-row-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button></view>
+                <button class="secondary logout-button" bindtap="logout" disabled="{{busy}}">退出登录</button><button class="text-button danger delete-account" bindtap="requestDeletion" disabled="{{busy}}">申请注销账户</button>
+            </view>
+            <empty-state wx:else title="当前尚未登录" description="请先在“我的”页面登录账户。"></empty-state>
+        </block>
+    </view>
+</page-shell>

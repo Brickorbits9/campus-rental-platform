@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900">
+<defs><filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="20" stdDeviation="15" flood-color="#233C2F" flood-opacity=".13"/></filter></defs>
+<rect width="800" height="900" fill="#E6DCCF"/>
+<ellipse cx="400" cy="745" rx="270" ry="33" fill="#233C2F" opacity=".07"/>
+<g filter="url(#shadow)">
+<g transform="translate(210 90) rotate(-20 200 350)">
+<ellipse cx="200" cy="210" rx="155" ry="205" fill="#F5F0E4" stroke="#385B49" stroke-width="20"/>
+<g stroke="#ABB79C" stroke-width="3">
+<path d="M90 70V351M125 35V385M162 15V405M200 5V415M238 15V405M275 35V385M310 70V351M57 125H343M48 165H352M46 205H354M48 245H352M57 285H343M80 325H320"/>
+</g>
+<path d="M156 405L180 510H220L244 405" fill="none" stroke="#385B49" stroke-width="14"/>
+<rect x="177" y="500" width="46" height="210" rx="18" fill="#DC9560"/>
+<path d="M178 535H222M178 570H222M178 605H222M178 640H222M178 675H222" stroke="#C27B4C" stroke-width="7"/>
+</g>
+<g transform="translate(540 590) rotate(15)">
+<path d="M0 0L85 0L70 110H15Z" fill="#F8F4E9"/>
+<path d="M12 0L30 108M40 0L43 109M70 0L57 109" stroke="#CDC8B7" stroke-width="5"/>
+<ellipse cx="43" cy="111" rx="30" ry="18" fill="#D5BDA4"/>
+</g></g>
+</svg>

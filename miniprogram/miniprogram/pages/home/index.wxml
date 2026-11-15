@@ -1,0 +1,22 @@
+<page-shell title="校园租赁" subtitle="珠海校区">
+    <view class="home-page tab-container">
+        <view class="search-row" bindtap="onSearchTap">
+            <image class="search-icon" src="/assets/icons/magnifying-glass.png" mode="aspectFit"></image>
+            <input class="search-input" disabled="{{!verified}}" value="{{query}}" placeholder="搜索设备名称或型号" placeholder-class="search-placeholder" bindinput="inputQuery" bindconfirm="search" confirm-type="search" aria-label="搜索设备名称或型号"></input>
+            <button class="search-button" catchtap="search">搜索</button>
+        </view>
+        <view class="home-intro"><text class="hero-title">闲着的好物，<text class="hero-line">正好你需要。</text></text></view>
+        <scroll-view scroll-x="{{true}}" class="category-scroll" show-scrollbar="{{false}}">
+            <view class="category-list"><button wx:for="{{categories}}" wx:key="label" class="category-button" data-category="{{item.label}}" bindtap="openCategory" aria-label="浏览{{item.label}}设备"><image src="{{item.icon}}" mode="aspectFit"></image><text>{{item.label}}</text></button></view>
+        </scroll-view>
+        <view class="feed-heading"><text class="section-title">同校好物</text><button class="all-catalog-link" bindtap="openCatalog" aria-label="浏览全部设备"><text>全部设备</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button></view>
+        <empty-state variant="device" wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <view wx:elif="{{items.length}}" class="product-list"><item-card wx:for="{{items}}" wx:key="id" item="{{item}}" verified="{{verified}}" bindselect="selectItem"></item-card></view>
+        <empty-state wx:else title="好物正在准备中" description="通过审核的设备，会在这里和大家见面。"></empty-state>
+        <view class="service-note"><image src="/assets/icons/shield-check.png" mode="aspectFit"></image><text>校内身份认证，平台统一交接</text></view>
+        <button wx:if="{{!verified}}" class="login-link" bindtap="login">{{user ? (user.verificationStatus === 'pending' ? '查看认证审核进度' : '完成认证，查看租金') : '登录并认证，查看租金'}}<image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+        <view class="publish-section"><text>让闲置设备派上用场</text><button class="primary" bindtap="publish"><image src="/assets/icons/plus.png" mode="aspectFit"></image><text>我要出租</text></button></view>
+        <view wx:if="{{announcements.length}}" class="announcement"><image src="/assets/icons/bell.png" mode="aspectFit"></image><view><text class="announcement-label">校区公告</text><text class="announcement-text">{{announcements[0].title || announcements[0].content || announcements[0]}}</text></view></view>
+        <view class="home-links"><button class="notice-button" bindtap="messages"><image src="/assets/icons/bell.png" mode="aspectFit"></image><text>平台通知</text></button><button class="home-rules" data-type="rental" bindtap="openRules"><image src="/assets/icons/clipboard-text.png" mode="aspectFit"></image><text>租赁规则</text></button></view>
+    </view>
+</page-shell>

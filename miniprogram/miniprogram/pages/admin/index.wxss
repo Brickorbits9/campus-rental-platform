@@ -1,0 +1,443 @@
+.admin-heading
+{
+    margin-bottom: 24px;
+}
+.admin-title
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.4;
+}
+.admin-subtitle
+{
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.55;
+}
+.admin-counts
+{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 20px 8px;
+    border-radius: 20px;
+    background: var(--surface);
+}
+.admin-counts > view
+{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+    line-height: 1.5;
+    text-align: center;
+}
+.admin-counts > view > text:first-child
+{
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.admin-sections
+{
+    width: max-content;
+    margin-bottom: 24px;
+    padding-bottom: 4px;
+}
+.admin-page .row-between
+{
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+.admin-page .strong
+{
+    overflow-wrap: anywhere;
+}
+.admin-page .row
+{
+    align-items: flex-start;
+}
+.review-photos,
+.review-description,
+.submit-action
+{
+    margin-top: 20px;
+}
+.review-description
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.handoff-form
+{
+    border: 1px solid var(--control-border);
+}
+.handoff-form .form-group
+{
+    margin-top: 24px;
+}
+.admin-picker
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.admin-picker image
+{
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+}
+.photo-add
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: calc(12px * var(--font-scale, 1));
+}
+.photo-add image
+{
+    width: 24px;
+    height: 24px;
+}
+button.ticket-row
+{
+    display: block;
+    width: 100%;
+    padding: 20px 16px;
+    text-align: left;
+    line-height: 1.55;
+}
+.ticket-summary
+{
+    display: block;
+    margin-top: 12px;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    font-weight: 400;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.ticket-foot
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+.ticket-foot .help
+{
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.ticket-foot image
+{
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+.setting-row
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+.setting-row > view
+{
+    flex: 1;
+    min-width: 0;
+}
+.setting-row switch
+{
+    flex-shrink: 0;
+}
+.fund-notice
+{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+.fund-notice image
+{
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+.fund-line
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0 0;
+    font-variant-numeric: tabular-nums;
+}
+.fund-line > view
+{
+    flex: 1;
+    min-width: 0;
+}
+.fund-label
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+.fund-status
+{
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+.fund-amount
+{
+    max-width: 56%;
+    color: var(--text);
+    font-size: calc(20px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+.finance-row
+{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--surface);
+}
+.finance-heading
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: calc(16px * var(--font-scale, 1));
+    overflow-wrap: anywhere;
+}
+.finance-amount
+{
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.admin-locked
+{
+    padding: 24px 0 16px;
+    text-align: left;
+}
+.lock-icon
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    background: var(--surface);
+}
+.lock-icon image
+{
+    width: 32px;
+    height: 32px;
+}
+.lock-title
+{
+    display: block;
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.4;
+}
+.lock-phone
+{
+    display: block;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.lock-reason
+{
+    display: block;
+    margin-bottom: 24px;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.65;
+}
+.lock-policy
+{
+    margin-bottom: 24px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--surface);
+}
+.lock-policy text
+{
+    display: block;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+.lock-policy text:first-child
+{
+    margin-bottom: 8px;
+    color: var(--text);
+    font-weight: 500;
+    font-size: calc(16px * var(--font-scale, 1));
+}
+.lock-retry
+{
+    margin-top: 12px;
+}
+.device-toolbar
+{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.device-toolbar .section-title
+{
+    margin-bottom: 0;
+}
+button.catalog-sync
+{
+    min-height: 48px;
+    width: auto;
+    padding: 12px;
+    font-size: calc(14px * var(--font-scale, 1));
+}
+.device-title
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(18px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.45;
+}
+.managed-device-meta
+{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+.admin-device-placeholder
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+    line-height: 1.5;
+    text-align: center;
+}
+.admin-device-placeholder image
+{
+    width: 24px;
+    height: 24px;
+}
+.device-prices
+{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px 0 4px;
+    border-top: 1px solid var(--line);
+}
+.device-prices > view
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.device-prices text:first-child
+{
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+.device-prices text:last-child
+{
+    color: var(--text);
+    font-size: calc(18px * var(--font-scale, 1));
+    font-weight: 500;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 350px)
+{
+    .admin-counts
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 8px;
+    }
+    .device-prices
+    {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .device-prices > view
+    {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .device-prices text:last-child
+    {
+        text-align: right;
+    }
+}

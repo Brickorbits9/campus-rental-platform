@@ -1,0 +1,15 @@
+<page-shell title="我的优惠券" back="{{true}}">
+    <view class="container coupons-page">
+        <view class="coupon-heading"><text class="coupon-title">租赁优惠券</text><text class="coupon-description">领取条件、有效期和使用状态，一目了然。</text></view>
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:else>
+            <view wx:for="{{coupons}}" wx:key="id" class="panel coupon-entry">
+                <view class="coupon-value"><text class="coupon-currency">¥</text><text class="coupon-amount">{{item.amountText}}</text></view>
+                <view class="coupon-details"><text class="coupon-name">{{item.title || '租赁优惠券'}}</text><text class="coupon-condition">租金满 ¥{{item.minimumText}} 可用</text><text class="coupon-expiry">{{item.expiresLabel}} 前有效</text></view>
+                <button class="primary claim-button" data-id="{{item.id}}" bindtap="claim" disabled="{{busy || item.claim}}" loading="{{busy}}">{{item.claimLabel}}</button>
+            </view>
+            <empty-state wx:if="{{!coupons.length}}" title="{{enabled ? '暂时没有可领取的优惠券' : '优惠活动暂未开启'}}" description="优惠券开放后，会在这里显示领取条件和有效期。"></empty-state>
+            <text wx:if="{{coupons.length}}" class="help coupon-footnote">平台承担优惠费用，出租人的应收租金不受影响。</text>
+        </block>
+    </view>
+</page-shell>

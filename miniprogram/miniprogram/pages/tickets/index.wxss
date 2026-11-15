@@ -1,0 +1,188 @@
+.support-intro
+{
+    margin-bottom: 24px;
+}
+.support-mark
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: var(--surface);
+}
+.support-mark image
+{
+    width: 24px;
+    height: 24px;
+}
+.support-title
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.4;
+}
+.support-copy
+{
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+.ticket-form .section-title
+{
+    margin-bottom: 20px;
+}
+.order-reference
+{
+    display: block;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    overflow-wrap: anywhere;
+}
+.type-field
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.type-field image
+{
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+}
+.ticket-form .textarea
+{
+    min-height: 152px;
+}
+.evidence-wrap
+{
+    position: relative;
+    width: 88px;
+    height: 88px;
+}
+.remove-photo
+{
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--surface);
+}
+.remove-photo image
+{
+    width: 20px;
+    height: 20px;
+    transform: rotate(45deg);
+}
+.photo-add
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: calc(12px * var(--font-scale, 1));
+}
+.photo-add image
+{
+    width: 24px;
+    height: 24px;
+}
+.submit-action
+{
+    margin-top: 24px;
+}
+.tickets-heading
+{
+    margin-top: 32px;
+}
+.ticket-list
+{
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface);
+}
+button.ticket-entry
+{
+    display: block;
+    width: 100%;
+    padding: 20px 16px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-weight: 400;
+}
+button.ticket-entry:last-child
+{
+    border-bottom: 0;
+}
+.ticket-head
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ticket-type
+{
+    color: var(--text);
+    font-size: calc(18px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.4;
+}
+.ticket-status
+{
+    color: var(--warning);
+    font-size: calc(12px * var(--font-scale, 1));
+    font-weight: 500;
+    line-height: 1.5;
+}
+.ticket-status.is-closed
+{
+    color: var(--muted);
+}
+.ticket-summary
+{
+    display: block;
+    margin-top: 12px;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.ticket-foot
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+}
+.ticket-time
+{
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.ticket-foot image
+{
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900">
+<defs><filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="20" stdDeviation="15" flood-color="#233C2F" flood-opacity=".13"/></filter></defs>
+<rect width="800" height="900" fill="#DDD9EC"/>
+<ellipse cx="400" cy="745" rx="270" ry="33" fill="#233C2F" opacity=".07"/>
+<g filter="url(#shadow)">
+<g transform="translate(145 130) rotate(-8 250 300)">
+<rect x="0" y="0" width="500" height="625" rx="45" fill="#353744"/>
+<rect x="20" y="25" width="460" height="575" rx="29" fill="#F5EEE4"/>
+<path d="M20 425L165 180L325 390L480 240V575Q480 600 450 600H45Q20 600 20 575Z" fill="#879D9B"/>
+<path d="M20 495L208 343L343 491L480 417V575Q480 600 450 600H45Q20 600 20 575Z" fill="#3F6B61"/>
+<circle cx="359" cy="138" r="54" fill="#E7B16C"/>
+<circle cx="250" cy="13" r="4" fill="#111621"/>
+<rect x="530" y="50" width="19" height="540" rx="9" fill="#F8F7F2"/>
+<path d="M530 590H549L539 618Z" fill="#A9ACA7"/>
+</g></g>
+</svg>

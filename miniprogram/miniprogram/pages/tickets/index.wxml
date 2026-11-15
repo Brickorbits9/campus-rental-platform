@@ -1,0 +1,45 @@
+<page-shell title="客服与申诉" back="{{true}}">
+    <view class="container tickets-page">
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:else>
+            <view class="support-intro">
+                <view class="support-mark"><image src="/assets/icons/headset.png" mode="aspectFit"></image></view>
+                <text class="support-title">有问题，交给平台处理</text>
+                <text class="support-copy">工单仅由你和平台查看，不向另一方提供联系方式。</text>
+            </view>
+            <view class="panel ticket-form">
+                <text class="section-title">提交服务工单</text>
+                <text wx:if="{{orderId}}" class="order-reference">关联订单：{{orderId}}</text>
+                <view class="form-group">
+                    <text class="form-label">问题类型</text>
+                    <picker range="{{types}}" value="{{typeIndex}}" bindchange="chooseType" aria-label="选择问题类型">
+                        <view class="picker-field type-field"><text>{{types[typeIndex]}}</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></view>
+                    </picker>
+                </view>
+                <view class="form-group">
+                    <text class="form-label">需要平台协助的事项</text>
+                    <textarea class="textarea" value="{{content}}" data-field="content" bindinput="bindField" maxlength="2000" placeholder="请写明情况、发生时间及希望如何处理" aria-label="工单内容"></textarea>
+                </view>
+                <text class="form-label">相关凭据（选填）</text>
+                <view class="photo-grid">
+                    <view wx:for="{{files}}" wx:key="*this" class="evidence-wrap">
+                        <image class="photo-thumb" src="{{item}}" mode="aspectFill" data-files="{{files}}" data-index="{{index}}" bindtap="previewImages" aria-label="预览工单凭据"></image>
+                        <button class="remove-photo" data-index="{{index}}" bindtap="removeFile" aria-label="移除此照片"><image src="/assets/icons/plus.png" mode="aspectFit"></image></button>
+                    </view>
+                    <button wx:if="{{files.length < 6}}" class="photo-add" bindtap="chooseFiles" disabled="{{busy}}" aria-label="添加工单凭据"><image src="/assets/icons/plus.png" mode="aspectFit"></image><text>添加照片</text></button>
+                </view>
+                <text class="help">请勿上传无关个人信息。最多6张照片。</text>
+                <button class="primary submit-action" bindtap="submit" loading="{{busy}}" disabled="{{busy}}">提交给平台</button>
+            </view>
+            <text class="section-title tickets-heading">我的工单</text>
+            <view class="ticket-list">
+                <button wx:for="{{tickets}}" wx:key="id" class="ticket-entry" data-id="{{item.id}}" bindtap="openTicket">
+                    <view class="ticket-head"><text class="ticket-type">{{item.type}}</text><text class="ticket-status {{item.status === 'closed' ? 'is-closed' : ''}}">{{item.statusLabel}}</text></view>
+                    <text class="ticket-summary">{{item.summary}}</text>
+                    <view class="ticket-foot"><text class="ticket-time">{{item.timeLabel}}</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></view>
+                </button>
+            </view>
+            <empty-state wx:if="{{!tickets.length}}" title="尚未提交工单" description="平台会在这里保留你的问题和处理进度。"></empty-state>
+        </block>
+    </view>
+</page-shell>

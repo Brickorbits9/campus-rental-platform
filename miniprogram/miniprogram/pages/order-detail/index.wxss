@@ -1,0 +1,528 @@
+.order-status
+{
+    padding: 20px;
+    background: var(--surface);
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+
+.status-heading
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-heading > view:last-child
+{
+    min-width: 0;
+    flex: 1;
+}
+
+.status-icon
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--fill);
+    flex-shrink: 0;
+}
+
+.status-icon image
+{
+    width: 24px;
+    height: 24px;
+}
+
+.status-caption
+{
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+
+.status-title
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.status-note
+{
+    display: block;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+
+.next-action,
+.next-action-group,
+.credential-action
+{
+    margin-top: 16px;
+}
+
+.next-action-group .text-button
+{
+    margin-top: 4px;
+    min-height: 48px;
+    font-size: calc(14px * var(--font-scale, 1));
+    color: var(--muted);
+}
+
+.handoff-task
+{
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.task-label
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(18px * var(--font-scale, 1));
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.task-copy
+{
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+
+.order-time-grid
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.order-time-grid > view
+{
+    min-width: 0;
+}
+
+.time-label,
+.time-value
+{
+    display: block;
+}
+
+.time-label
+{
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+
+.time-value
+{
+    margin-top: 6px;
+    color: var(--text);
+    font-size: calc(18px * var(--font-scale, 1));
+    font-weight: 500;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-help
+{
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+
+.order-device
+{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.order-device-photo,
+.order-photo-placeholder
+{
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    background: var(--fill);
+    flex-shrink: 0;
+}
+
+.order-photo-placeholder
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+    line-height: 1.4;
+}
+
+.order-photo-placeholder image
+{
+    width: 24px;
+    height: 24px;
+    opacity: .65;
+}
+
+.device-copy
+{
+    min-width: 0;
+    flex: 1;
+}
+
+.order-item-name
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(18px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.device-campus
+{
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+
+.order-id
+{
+    display: block;
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.summary-row
+{
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+
+.summary-row > text
+{
+    min-width: 0;
+}
+
+.fee-value,
+.fund-status
+{
+    color: var(--text);
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.fee-value
+{
+    flex: 0 0 auto;
+    max-width: 60%;
+}
+
+.pricing-copy
+{
+    margin-top: -4px;
+    margin-bottom: 8px;
+}
+
+.fee-total
+{
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-weight: 500;
+    color: var(--text);
+}
+
+.total-amount
+{
+    font-size: calc(28px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.fund-panel .help
+{
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.section-heading
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.section-heading .section-title
+{
+    margin-bottom: 0;
+}
+
+.credential-display
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 16px;
+    padding: 20px 16px 8px;
+    border-radius: 12px;
+    background: var(--fill);
+    border: 1px solid var(--control-border);
+    text-align: center;
+}
+
+.credential-code
+{
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    color: var(--text);
+    font-size: calc(28px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+.credential-display .text-button
+{
+    min-height: 48px;
+    margin-top: 4px;
+}
+
+.extension-action
+{
+    margin: 16px 0;
+}
+
+.extension-date
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.extension-date picker
+{
+    min-width: 0;
+}
+
+.extension-date .picker-field
+{
+    font-size: calc(16px * var(--font-scale, 1));
+    padding-left: 12px;
+    padding-right: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.extension-panel .check-line
+{
+    margin: 16px 0;
+}
+
+.extension-pay
+{
+    margin-top: 16px;
+}
+
+.inspection-notes
+{
+    display: block;
+    white-space: pre-wrap;
+    margin: 16px 0;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.order-support
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 20px 0;
+}
+
+.danger-link
+{
+    min-height: 48px;
+    padding: 12px;
+    color: var(--danger);
+    background: transparent;
+    font-size: calc(16px * var(--font-scale, 1));
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.timeline-section .section-title
+{
+    margin-bottom: 20px;
+}
+
+.timeline-row
+{
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    min-height: 64px;
+}
+
+.timeline-marker
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 16px;
+    flex-shrink: 0;
+    padding-top: 7px;
+}
+
+.timeline-dot
+{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+}
+
+.timeline-stem
+{
+    width: 1px;
+    flex: 1;
+    min-height: 32px;
+    margin-top: 4px;
+    background: var(--line);
+}
+
+.timeline-copy
+{
+    min-width: 0;
+    padding-bottom: 20px;
+}
+
+.timeline-label
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.timeline-time
+{
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+
+.demo-clock
+{
+    background: var(--fill);
+}
+
+.demo-clock .section-heading
+{
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+}
+
+.demo-clock .section-heading image
+{
+    width: 20px;
+    height: 20px;
+}
+
+.demo-clock .help
+{
+    margin-top: 12px;
+}
+
+.demo-time-actions
+{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.demo-time-actions .secondary
+{
+    margin: 0;
+    font-size: calc(14px * var(--font-scale, 1));
+}
+
+.order-rule-link
+{
+    min-height: 48px;
+    padding: 12px 0;
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+@media (max-width: 350px)
+{
+    .order-status
+    {
+        padding: 16px;
+    }
+
+    .time-value
+    {
+        font-size: calc(16px * var(--font-scale, 1));
+    }
+
+    .status-title
+    {
+        font-size: calc(24px * var(--font-scale, 1));
+    }
+}

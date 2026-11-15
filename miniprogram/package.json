@@ -1,0 +1,19 @@
+{
+    "name": "zhuhai-campus-rental",
+    "version": "0.1.0",
+    "private": true,
+    "description": "中山大学珠海校区校园租赁微信小程序",
+    "scripts": {
+        "sync": "node scripts/syncShared.js",
+        "check": "node scripts/checkProject.js",
+        "test": "node --test tests/*.test.js",
+        "package": "node scripts/packageDelivery.js"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "devDependencies": {
+        "js-beautify": "^2.0.3",
+        "miniprogram-automator": "^0.13.0"
+    }
+}

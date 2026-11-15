@@ -1,0 +1,193 @@
+.publish-intro
+{
+    margin: 8px 0 24px;
+}
+.publish-title
+{
+    display: block;
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+.publish-intro .muted
+{
+    display: block;
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.55;
+}
+.publish-section .form-group
+{
+    margin-top: 20px;
+}
+.form-section-heading
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.form-section-heading .section-title
+{
+    margin-bottom: 0;
+}
+.photo-count
+{
+    font-size: calc(14px * var(--font-scale, 1));
+    font-variant-numeric: tabular-nums;
+}
+.publish-photos
+{
+    margin-top: 16px;
+}
+.photo-wrap
+{
+    position: relative;
+}
+.photo-remove
+{
+    position: absolute;
+    right: 0;
+    top: 0;
+    min-width: 48px;
+    min-height: 48px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    padding: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    background: transparent;
+}
+.photo-remove image
+{
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    transform: rotate(45deg);
+}
+.publish-photos .photo-add
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: calc(12px * var(--font-scale, 1));
+    color: var(--muted);
+}
+.publish-photos .photo-add image
+{
+    width: 24px;
+    height: 24px;
+}
+.deposit-options
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 4px 0 12px;
+    font-size: calc(16px * var(--font-scale, 1));
+}
+.deposit-options label
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+}
+.date-control
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 8px;
+}
+.date-control picker
+{
+    min-width: 0;
+}
+.blocked-picker
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 100%;
+}
+.blocked-picker image
+{
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+.date-add
+{
+    min-width: 72px;
+    flex-shrink: 0;
+    padding: 10px 16px;
+    margin: 0;
+}
+.blocked-list
+{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+.blocked-date
+{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: calc(14px * var(--font-scale, 1));
+    min-height: 48px;
+    border-radius: 12px;
+    border: 1px solid var(--control-border);
+    margin: 0;
+}
+.blocked-date image
+{
+    width: 20px;
+    height: 20px;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+.field-invalid
+{
+    border-color: var(--danger);
+}
+.field-error
+{
+    display: block;
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.55;
+    color: var(--danger);
+    margin: 8px 0;
+}
+.upload-feedback
+{
+    margin-top: 12px;
+}
+.publish-actions
+{
+    margin-top: 20px;
+    padding-bottom: 16px;
+}
+@media (max-width: 350px)
+{
+    .date-control
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

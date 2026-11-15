@@ -1,0 +1,28 @@
+{
+    "description": "珠海校区校园租赁小程序",
+    "miniprogramRoot": "miniprogram/",
+    "cloudfunctionRoot": "cloudfunctions/",
+    "compileType": "miniprogram",
+    "appid": "touristappid",
+    "projectname": "珠海校区校园租赁",
+    "libVersion": "3.10.0",
+    "setting":
+    {
+        "urlCheck": true,
+        "es6": true,
+        "enhance": true,
+        "postcss": true,
+        "minified": true,
+        "minifyWXSS": true,
+        "minifyWXML": true,
+        "uploadWithSourceMap": false,
+        "useCompilerPlugins": false,
+        "packNpmManually": false,
+        "useIsolateContext": true
+    },
+    "packOptions":
+    {
+        "ignore": [],
+        "include": []
+    }
+}

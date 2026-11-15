@@ -1,0 +1,154 @@
+.ticket-overview
+{
+    margin-bottom: 24px;
+}
+.overview-heading
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.detail-title
+{
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.ticket-status
+{
+    color: var(--warning);
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 500;
+    line-height: 1.5;
+}
+.ticket-status.is-closed
+{
+    color: var(--muted);
+}
+.ticket-id
+{
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+button.order-link
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    margin-top: 8px;
+    color: var(--text);
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 500;
+}
+.order-link image
+{
+    width: 18px;
+    height: 18px;
+}
+.message-history
+{
+    margin-bottom: 24px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--surface);
+}
+.reply-entry
+{
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--line);
+}
+.reply-entry:last-child
+{
+    border-bottom: 0;
+}
+.platform-reply
+{
+    border-left: 3px solid var(--control-border);
+}
+.reply-meta
+{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+.reply-sender
+{
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    font-weight: 500;
+    line-height: 1.5;
+}
+.reply-time
+{
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.reply-content
+{
+    display: block;
+    padding: 12px 0 16px;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.65;
+}
+.reply-form .textarea
+{
+    min-height: 136px;
+}
+.evidence-label,
+.financial-review
+{
+    margin-top: 24px;
+}
+.photo-add
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: calc(12px * var(--font-scale, 1));
+}
+.photo-add image
+{
+    width: 24px;
+    height: 24px;
+}
+.reply-action
+{
+    margin-top: 24px;
+}
+.resolution-row
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    min-height: 48px;
+}
+.resolution-row text
+{
+    flex: 1;
+    min-width: 0;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+.resolution-row switch
+{
+    flex-shrink: 0;
+}

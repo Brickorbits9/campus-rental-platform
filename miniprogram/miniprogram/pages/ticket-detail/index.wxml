@@ -1,0 +1,42 @@
+<page-shell title="工单详情" back="{{true}}">
+    <view class="container ticket-detail-page">
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:else>
+            <view class="ticket-overview">
+                <view class="overview-heading"><text class="detail-title">{{ticket.type}}</text><text class="ticket-status {{ticket.status === 'closed' ? 'is-closed' : ''}}">{{ticket.statusLabel}}</text></view>
+                <text class="ticket-id">{{ticket.id}}</text>
+                <button wx:if="{{ticket.orderId}}" class="order-link" bindtap="openOrder"><text>查看关联订单</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+            </view>
+            <view class="message-history">
+                <view wx:for="{{ticket.messages}}" wx:key="id" class="reply-entry {{item.sender === 'platform' ? 'platform-reply' : ''}}">
+                    <view class="reply-meta"><text class="reply-sender">{{item.senderLabel}}</text><text class="reply-time">{{item.timeLabel}}</text></view>
+                    <text class="reply-content" selectable="{{true}}">{{item.content}}</text>
+                    <view wx:if="{{item.files.length}}" class="photo-grid">
+                        <image wx:for="{{item.files}}" wx:for-item="file" wx:for-index="fileIndex" wx:key="*this" class="photo-thumb" src="{{file}}" mode="aspectFill" data-files="{{item.files}}" data-index="{{fileIndex}}" bindtap="previewImages" aria-label="预览工单附件"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="panel reply-form">
+                <text class="section-title">{{canResolve ? '平台处理意见' : '补充情况'}}</text>
+                <text class="form-label">回复内容</text>
+                <textarea class="textarea" value="{{content}}" data-field="content" bindinput="bindField" maxlength="2000" placeholder="填写回复内容" aria-label="工单回复"></textarea>
+                <block wx:if="{{!canResolve}}">
+                    <text class="form-label evidence-label">相关凭据（选填）</text>
+                    <view class="photo-grid reply-photos">
+                        <image wx:for="{{files}}" wx:key="*this" class="photo-thumb" src="{{item}}" mode="aspectFill" data-files="{{files}}" data-index="{{index}}" bindtap="previewImages" aria-label="预览补充凭据"></image>
+                        <button wx:if="{{files.length < 6}}" class="photo-add" bindtap="chooseFiles" disabled="{{busy}}" aria-label="添加补充凭据"><image src="/assets/icons/plus.png" mode="aspectFit"></image><text>添加照片</text></button>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view wx:if="{{canFinance && ticket.orderId}}" class="form-group financial-review">
+                        <text class="form-label">复核后保留的争议押金（元，选填）</text>
+                        <input class="field" type="digit" value="{{disputedAmount}}" data-field="disputedAmount" bindinput="bindField" placeholder="留空保持原记录；填写0解除争议" aria-label="复核后的争议金额" />
+                        <text class="help">仅根据完整证据更新，不超过订单押金。</text>
+                    </view>
+                    <view class="resolution-row"><text>完成处理并关闭工单</text><switch checked="{{closeTicket}}" color="#202124" bindchange="changeClose" aria-label="完成处理并关闭工单" /></view>
+                </block>
+                <button class="primary reply-action" bindtap="reply" loading="{{busy}}" disabled="{{busy}}">提交回复</button>
+            </view>
+        </block>
+    </view>
+</page-shell>

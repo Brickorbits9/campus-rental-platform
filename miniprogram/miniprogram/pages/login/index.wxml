@@ -1,0 +1,45 @@
+<page-shell title="{{returnTo === 'admin' ? '负责人登录' : '登录验证'}}" back="{{true}}">
+    <view class="container login-page">
+        <empty-state wx:if="{{error}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <view class="login-intro">
+            <view class="login-symbol"><image src="{{returnTo === 'admin' ? '/assets/icons/shield-check.png' : '/assets/icons/user-circle.png'}}" mode="aspectFit"></image></view>
+            <text class="login-title">{{returnTo === 'admin' ? '负责人身份核验' : '登录，让好物相遇'}}</text>
+            <text class="login-copy">{{returnTo === 'admin' ? '使用负责人的微信，授权已绑定手机号，由平台核验后台权限。' : '微信登录并完成校内认证后，即可查看租金、发布设备和下单。'}}</text>
+        </view>
+        <block wx:if="{{returnTo === 'admin'}}">
+            <view class="panel owner-access-info">
+                <text class="form-label">负责人手机号</text>
+                <text class="owner-phone">{{ownerPhoneMasked}}</text>
+                <text class="help">微信手机号授权后，再核对账号绑定。输入号码或切换本地身份不能获得后台权限。</text>
+            </view>
+            <view wx:if="{{!adminConfigured}}" class="owner-unavailable">
+                <image src="/assets/icons/clock.png" mode="aspectFit"></image>
+                <view><text class="notice-title">负责人授权暂未开通</text><text class="help">{{adminReason || '正式 AppID 和云环境尚未配置，当前仅可本地浏览。'}}</text></view>
+            </view>
+        </block>
+        <view wx:else class="panel login-fields">
+            <text class="form-label">昵称</text>
+            <input class="field" type="nickname" placeholder="希望大家怎么称呼你" value="{{nickname}}" data-field="nickname" bindinput="bindField" aria-label="昵称" />
+            <view class="login-steps"><text>微信与手机号</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image><text>校内身份审核</text></view>
+            <text class="help">仅用于身份核验与订单服务，不向另一方公开手机号。</text>
+        </view>
+        <checkbox-group bindchange="toggleAgreement">
+            <label class="check-line login-agreement">
+                <checkbox value="yes" checked="{{agreement}}" color="#202124" />
+                <view>我已阅读并同意<text class="agreement-link" data-type="service" catchtap="openRules">《平台服务协议》</text>和<text class="agreement-link" data-type="privacy" catchtap="openRules">《隐私政策》</text></view>
+            </label>
+        </checkbox-group>
+        <button wx:if="{{!isDemo}}" class="primary" open-type="getPhoneNumber" bindgetphonenumber="onPhoneNumber" disabled="{{busy || !agreement || (returnTo === 'admin' && !adminConfigured)}}" loading="{{busy}}">{{returnTo === 'admin' ? '微信手机号授权并进入后台' : '微信手机号授权登录'}}</button>
+        <button wx:elif="{{returnTo !== 'admin'}}" class="primary" bindtap="demoLogin" disabled="{{busy || !agreement}}" loading="{{busy}}">体验本地浏览账户</button>
+        <text wx:if="{{!agreement}}" class="help action-reason">阅读并勾选协议后可继续。</text>
+        <text wx:if="{{isDemo && returnTo !== 'admin'}}" class="help action-reason">本地浏览不进行真实微信、手机号或校内身份验证。</text>
+        <view wx:if="{{isDemo && returnTo !== 'admin'}}" class="demo-entrance">
+            <text class="section-title">本地浏览身份</text>
+            <text class="help">仅体验普通页面，不提供管理员模拟登录。</text>
+            <picker range="{{roles}}" range-key="label" value="{{roleIndex}}" bindchange="selectDemoRole" disabled="{{busy}}">
+                <view class="picker-field role-picker"><text>{{roles[roleIndex].label || '选择身份'}}</text><image src="/assets/icons/arrow-left.png" mode="aspectFit"></image></view>
+            </picker>
+            <button class="secondary" bindtap="enterDemoRole" disabled="{{busy}}">进入所选浏览身份</button>
+        </view>
+    </view>
+</page-shell>

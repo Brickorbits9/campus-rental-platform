@@ -1,0 +1,25 @@
+<page-shell title="我的" subtitle="珠海校区">
+    <view class="container profile-page tab-container">
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:else>
+            <view class="panel account-panel">
+                <view class="profile-header"><image wx:if="{{user.avatar}}" class="profile-avatar" src="{{user.avatar}}" mode="aspectFill" aria-label="账户头像"></image><view wx:else class="empty-avatar profile-avatar">{{avatarText}}</view><view class="grow"><text class="profile-name">{{user.nickname || '欢迎来到校园租赁'}}</text><text class="profile-subtitle">{{verificationLabel}}</text></view><button class="profile-edit" bindtap="openAccount" aria-label="账户设置"><image src="/assets/icons/gear.png" mode="aspectFit"></image></button></view>
+                <button wx:if="{{!verified}}" class="verify-banner" bindtap="openLogin"><image class="verify-icon" src="/assets/icons/shield-check.png" mode="aspectFit"></image><view class="grow"><text class="verify-title">{{user ? (user.verificationStatus === 'pending' ? '认证审核中' : '完成校内认证') : '微信登录与校内认证'}}</text><text class="verify-copy">{{user && user.verificationStatus === 'pending' ? '审核期间也可继续浏览，点此查看进度' : '先看看校内好物，认证后查看租金'}}</text></view><image class="menu-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+                <view wx:else class="verified-banner"><image src="/assets/icons/seal-check.png" mode="aspectFit"></image><view><text>{{isDemo ? '本地浏览身份' : (isAdmin ? '负责人身份已核验' : '校内身份已核验')}}</text><text class="phone-masked">{{user.phoneMasked}}</text></view></view>
+            </view>
+            <view class="panel order-shortcuts"><text class="section-title">我的租赁</text><view class="shortcut-grid"><button data-role="borrower" bindtap="openOrders"><image src="/assets/icons/package.png" mode="aspectFit"></image><text class="shortcut-title">我租入的</text><text class="shortcut-copy">取件、归还与押金</text></button><button data-role="owner" bindtap="openOrders"><image src="/assets/icons/receipt.png" mode="aspectFit"></image><text class="shortcut-title">我租出的</text><text class="shortcut-copy">交付、取回与结算</text></button></view></view>
+            <view class="panel profile-menu">
+                <button class="menu-row" data-url="/pages/my-items/index" bindtap="openPage"><view class="menu-label"><image src="/assets/icons/camera.png" mode="aspectFit"></image><text>我的设备</text></view><image class="menu-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+                <button class="menu-row" data-url="/pages/messages/index" bindtap="openPage"><view class="menu-label"><image src="/assets/icons/bell.png" mode="aspectFit"></image><text>平台通知</text></view><image class="menu-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+                <button class="menu-row" data-url="/pages/coupons/index" bindtap="openPage"><view class="menu-label"><image src="/assets/icons/receipt.png" mode="aspectFit"></image><text>我的优惠券</text></view><image class="menu-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+                <button class="menu-row" data-url="/pages/tickets/index" bindtap="openPage"><view class="menu-label"><image src="/assets/icons/headset.png" mode="aspectFit"></image><text>客服与申诉</text></view><image class="menu-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+            </view>
+            <view class="panel profile-menu">
+                <button class="menu-row" data-type="rental" bindtap="openRules"><view class="menu-label"><image src="/assets/icons/clipboard-text.png" mode="aspectFit"></image><text>租赁与收费规则</text></view><image class="menu-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+                <button class="menu-row" data-type="privacy" bindtap="openRules"><view class="menu-label"><image src="/assets/icons/shield-check.png" mode="aspectFit"></image><text>隐私保护</text></view><image class="menu-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+                <button class="menu-row admin-entry" bindtap="openAdmin"><view class="menu-label"><image src="/assets/icons/gear.png" mode="aspectFit"></image><text>负责人后台</text></view><image class="menu-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+            </view>
+            <view wx:if="{{isDemo}}" class="panel demo-tools"><text class="demo-title">本地浏览</text><text class="help">普通身份仅用于本机浏览，不提供管理员身份切换。</text><picker range="{{roles}}" range-key="label" value="{{roleIndex}}" bindchange="switchRole" aria-label="选择本地浏览身份"><view class="picker-field demo-role"><text>当前身份：{{roles[roleIndex].label || '访客'}}</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></view></picker><button class="text-button small" bindtap="resetDemo">重置演示数据</button></view>
+        </block>
+    </view>
+</page-shell>

@@ -1,0 +1,23 @@
+<page-shell title="平台通知" back="{{true}}">
+    <view class="container messages-page">
+        <view class="notice-heading">
+            <text class="notice-title">租赁进度，都在这里</text>
+            <text class="notice-copy">查看交付、领取、归还与退款进度。</text>
+            <button class="secondary subscribe-action" bindtap="subscribe" aria-label="开启微信订阅提醒"><image src="/assets/icons/bell.png" mode="aspectFit"></image><text>开启微信订阅提醒</text><image class="action-arrow" src="/assets/icons/arrow-up-right.png" mode="aspectFit"></image></button>
+        </view>
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <view wx:elif="{{messages.length}}" class="message-list">
+            <button wx:for="{{messages}}" wx:key="id" class="message-row {{item.readAt ? 'is-read' : 'is-unread'}}" data-id="{{item.id}}" bindtap="openMessage" aria-label="{{item.readAt ? '已读' : '未读'}}，{{item.title || '订单服务提醒'}}，{{item.timeLabel}}">
+                <view class="message-mark"><image src="/assets/icons/{{item.readAt ? 'check-circle' : 'bell'}}.png" mode="aspectFit"></image></view>
+                <view class="message-body">
+                    <view class="message-title-row"><text class="message-title">{{item.title || '订单服务提醒'}}</text><text wx:if="{{!item.readAt}}" class="unread-label">未读</text></view>
+                    <text class="message-content">{{item.content || item.message}}</text>
+                    <text class="message-time">{{item.timeLabel}}</text>
+                </view>
+                <image class="message-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image>
+            </button>
+        </view>
+        <empty-state wx:else title="暂时没有新通知" description="订单有更新时，平台通知会出现在这里。"></empty-state>
+        <text class="help delivery-note">服务号通知发送给已关联的微信账号；手机号提醒使用独立短信通道。发送记录不代表已阅读。</text>
+    </view>
+</page-shell>

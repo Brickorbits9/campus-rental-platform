@@ -1,0 +1,146 @@
+.notice-heading
+{
+    margin-bottom: 24px;
+}
+.notice-title
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.35;
+}
+.notice-copy
+{
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.55;
+}
+button.subscribe-action
+{
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 12px 16px;
+    text-align: left;
+}
+.subscribe-action image
+{
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+.subscribe-action text
+{
+    flex: 1;
+    min-width: 0;
+}
+.subscribe-action .action-arrow
+{
+    width: 18px;
+    height: 18px;
+}
+.message-list
+{
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface);
+}
+button.message-row
+{
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 20px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface);
+    text-align: left;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.message-row:last-child
+{
+    border-bottom: 0;
+}
+.message-mark
+{
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--fill);
+}
+.message-mark image
+{
+    width: 22px;
+    height: 22px;
+}
+.message-body
+{
+    min-width: 0;
+    flex: 1;
+}
+.message-title-row
+{
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.message-title
+{
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.is-read .message-title
+{
+    font-weight: 500;
+}
+.unread-label
+{
+    color: var(--warning);
+    font-size: calc(12px * var(--font-scale, 1));
+    font-weight: 500;
+}
+.message-content
+{
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.message-time
+{
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+.message-arrow
+{
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+.delivery-note
+{
+    margin-top: 20px;
+}

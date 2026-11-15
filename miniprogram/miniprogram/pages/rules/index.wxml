@@ -1,0 +1,16 @@
+<page-shell title="协议与规则" back="{{true}}">
+    <view class="container rules-page">
+        <view class="rules-tabs" role="tablist" aria-label="协议与规则分类">
+            <button class="rules-tab {{type === 'rental' ? 'active' : ''}}" data-type="rental" bindtap="changeType" role="tab" aria-selected="{{type === 'rental'}}">租赁规则</button>
+            <button class="rules-tab {{type === 'service' ? 'active' : ''}}" data-type="service" bindtap="changeType" role="tab" aria-selected="{{type === 'service'}}">服务协议</button>
+            <button class="rules-tab {{type === 'privacy' ? 'active' : ''}}" data-type="privacy" bindtap="changeType" role="tab" aria-selected="{{type === 'privacy'}}">隐私保护</button>
+        </view>
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <view wx:else class="rules-content">
+            <text class="rules-title" selectable="{{true}}">{{title}}</text>
+            <text class="rules-version">生效版本 {{version}}</text>
+            <view class="rules-divider"></view>
+            <text wx:for="{{paragraphs}}" wx:key="index" class="rules-paragraph" selectable="{{true}}">{{item}}</text>
+        </view>
+    </view>
+</page-shell>

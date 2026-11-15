@@ -1,0 +1,83 @@
+<page-shell title="设备详情" back="{{true}}">
+    <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+    <block wx:else>
+        <view class="detail-content">
+            <view class="detail-intro">
+                <swiper wx:if="{{galleryImages.length}}" class="detail-gallery" indicator-dots="{{galleryImages.length > 1}}" indicator-active-color="#202124" indicator-color="#838A95">
+                    <swiper-item wx:for="{{galleryImages}}" wx:key="*this">
+                        <image class="detail-photo" src="{{item}}" mode="aspectFit" data-index="{{index}}" bindtap="previewGallery" aria-label="预览设备实拍"></image>
+                    </swiper-item>
+                </swiper>
+                <view wx:else class="detail-placeholder" role="img" aria-label="设备实拍待补充">
+                    <image src="/assets/icons/camera.png" mode="aspectFit"></image>
+                    <text>设备实拍待补充</text>
+                </view>
+                <view class="intro-copy">
+                    <text class="item-category">{{item.category || '校园好物'}}</text>
+                    <text class="detail-title">{{item.title}}</text>
+                    <text class="detail-description">{{item.description}}</text>
+                    <view class="price-line">
+                        <view class="rental-prices">
+                            <view class="daily-rent"><text class="currency">¥</text><text class="rent-price">{{item.rentText}}</text><text class="rent-unit">/ 天</text></view>
+                            <view wx:if="{{item.weeklyRentText !== ''}}" class="weekly-rent"><text>周租</text><text class="weekly-amount">¥{{item.weeklyRentText}}</text><text>/ 7天</text></view>
+                        </view>
+                        <text class="deposit-label">{{item.depositConfigured ? (item.depositCents ? '可退押金 ¥' + item.depositText : '免押金') : '押金待设置'}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="detail-panel facts-panel">
+                <view class="panel-heading"><text class="detail-section-title">设备状况与配件</text></view>
+                <view class="fact"><text class="fact-label">设备型号</text><text class="fact-value">{{item.model || '见设备说明'}}</text></view>
+                <view class="fact"><text class="fact-label">设备状态</text><text class="fact-value">{{item.condition || '以验机记录为准'}}</text></view>
+                <view class="fact"><text class="fact-label">随附配件</text><text class="fact-value">{{item.accessories || '无额外配件'}}</text></view>
+                <view class="fact"><text class="fact-label">已有损伤</text><text class="fact-value">{{item.existingDamage || '出租人暂未记录旧伤，交付时共同核验'}}</text></view>
+            </view>
+            <block wx:if="{{!viewerIsOwner}}">
+                <view class="detail-panel period-panel">
+                    <view class="panel-heading"><text class="detail-section-title">选择租期</text><text class="period-count">{{quote ? '共 ' + quote.days + ' 天' : '选择可租档期'}}</text></view>
+                    <view class="date-range">
+                        <view class="date-side">
+                            <text class="date-label">领取</text>
+                            <picker mode="date" value="{{startDate}}" data-field="startDate" bindchange="changeDate" aria-label="选择领取日期"><view class="date-day">{{startDateLabel}}<image src="/assets/icons/calendar-blank.png" mode="aspectFit"></image></view></picker>
+                            <picker mode="time" start="18:00" end="19:45" value="{{startTime}}" data-field="startTime" bindchange="changeDate" aria-label="选择领取时间"><view class="date-time">{{startTime}}<image src="/assets/icons/clock.png" mode="aspectFit"></image></view></picker>
+                        </view>
+                        <view class="date-side">
+                            <text class="date-label">归还</text>
+                            <picker mode="date" value="{{endDate}}" data-field="endDate" bindchange="changeDate" aria-label="选择归还日期"><view class="date-day">{{endDateLabel}}<image src="/assets/icons/calendar-blank.png" mode="aspectFit"></image></view></picker>
+                            <picker mode="time" start="18:00" end="19:45" value="{{endTime}}" data-field="endTime" bindchange="changeDate" aria-label="选择归还时间"><view class="date-time">{{endTime}}<image src="/assets/icons/clock.png" mode="aspectFit"></image></view></picker>
+                        </view>
+                    </view>
+                    <view class="period-help"><image src="/assets/icons/calendar-blank.png" mode="aspectFit"></image><text>提前24小时预约，18:00至20:00按15分钟取还。1天按连续24小时计算。</text></view>
+                    <view wx:if="{{quoteError}}" class="quote-error" role="alert">{{quoteError}}</view>
+                </view>
+                <view wx:if="{{availability.length}}" class="detail-panel unavailable">
+                    <view class="panel-heading"><text class="detail-section-title">已有档期</text></view>
+                    <text wx:for="{{availability}}" wx:key="index" class="availability-row">{{item.label}}</text>
+                </view>
+                <view wx:if="{{quote}}" class="detail-panel quote-panel">
+                    <view class="panel-heading"><text class="detail-section-title">费用明细</text><text class="fee-note">押金验收后退还</text></view>
+                    <view class="summary-row rental-summary"><view><text>租金</text><text class="pricing-breakdown">{{quote.pricingText}}</text></view><text class="fee-value">¥{{quote.rentText}}</text></view>
+                    <view class="summary-row"><text>平台服务费<text class="summary-note">{{quote.feePercent}}%</text></text><text class="fee-value">¥{{quote.feeText}}</text></view>
+                    <view class="summary-row"><text>{{item.depositCents ? '可退押金' : '免押金'}}</text><text class="fee-value">¥{{quote.depositText}}</text></view>
+                    <view class="summary-row quote-total"><text>确认后应付</text><text class="fee-value">¥{{quote.payableText}}</text></view>
+                    <text class="commission-note">出租人另承担{{quote.feePercent}}%佣金；双方佣金均不包含押金。</text>
+                </view>
+                <view class="detail-panel agreement-panel">
+                    <checkbox-group bindchange="changeAgreement">
+                        <label class="check-line"><checkbox value="yes" checked="{{agreement}}" color="#202124"/><view>我已核对设备、租期和费用，同意<text class="rule-link" data-type="rental" catchtap="openRules">租赁合同及退改规则</text></view></label>
+                    </checkbox-group>
+                    <text class="confirmation-note">出租人确认前不付款。平台统一安排交接，双方无需直接联系。</text>
+                </view>
+            </block>
+            <view class="detail-panel service-panel">
+                <button data-type="rental" bindtap="openRules"><view><image src="/assets/icons/clipboard-text.png" mode="aspectFit"></image><text>收费与取还规则</text></view><image class="service-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+                <button bindtap="contactPlatform"><view><image src="/assets/icons/headset.png" mode="aspectFit"></image><text>咨询平台</text></view><image class="service-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image></button>
+            </view>
+        </view>
+        <view wx:if="{{!viewerIsOwner}}" class="apply-bar">
+            <view class="apply-summary"><text class="apply-total {{!quote || quoting ? 'apply-status' : ''}}">{{quoting ? '更新报价中' : (quote ? '¥' + quote.payableText : '待确认租期')}}</text><text class="apply-deposit">{{quoting ? '请稍候' : (quote ? (item.depositCents ? '含可退押金 ¥' + quote.depositText : '免押金') : '请先选择可租档期')}}</text></view>
+            <button class="primary" bindtap="requestOrder" disabled="{{busy || !quote || quoting}}" loading="{{busy}}" aria-label="申请租赁，等待出租人确认">申请租赁</button>
+        </view>
+        <view wx:else class="apply-bar owner-bar"><button class="primary" bindtap="editItem">管理这件设备</button></view>
+    </block>
+</page-shell>

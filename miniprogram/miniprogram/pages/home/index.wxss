@@ -1,0 +1,262 @@
+.home-page
+{
+    padding: 16px 20px calc(100px + env(safe-area-inset-bottom));
+}
+.search-row
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 4px 0 12px;
+    border: 1px solid var(--control-border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+.search-icon
+{
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+}
+.search-input
+{
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale, 1));
+}
+.search-placeholder
+{
+    color: var(--muted);
+}
+.search-button
+{
+    flex-shrink: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: calc(14px * var(--font-scale, 1));
+}
+.home-intro
+{
+    padding: 20px 0 12px;
+}
+.hero-title
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(26px * var(--font-scale, 1));
+    line-height: 1.35;
+    font-weight: 600;
+}
+.hero-line
+{
+    display: block;
+}
+.category-scroll
+{
+    width: 100%;
+    margin-bottom: 12px;
+}
+.category-list
+{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+}
+.category-button
+{
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 48px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 400;
+}
+.category-button image
+{
+    width: 20px;
+    height: 20px;
+}
+.feed-heading
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+.feed-heading .section-title
+{
+    margin: 0;
+}
+.feed-heading button
+{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-height: 48px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 400;
+}
+.feed-heading image
+{
+    width: 18px;
+    height: 18px;
+}
+.product-list
+{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.service-note
+{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+}
+.service-note image
+{
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+.login-link
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    width: 100%;
+    color: var(--text);
+    font-size: calc(14px * var(--font-scale, 1));
+}
+.login-link image
+{
+    width: 18px;
+    height: 18px;
+}
+.publish-section
+{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+}
+.publish-section > text
+{
+    text-align: center;
+}
+.publish-section image
+{
+    width: 22px;
+    height: 22px;
+}
+.announcement
+{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--surface);
+}
+.announcement > image
+{
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+}
+.announcement-label
+{
+    display: block;
+    color: var(--text);
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 500;
+}
+.announcement-text
+{
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+.home-links
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 16px;
+}
+.home-links button
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    font-size: calc(14px * var(--font-scale, 1));
+    color: var(--muted);
+    font-weight: 400;
+}
+.home-links image
+{
+    width: 20px;
+    height: 20px;
+}
+@media (max-width: 350px), (max-height: 740px)
+{
+    .home-page
+    {
+        padding-top: 8px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .home-intro
+    {
+        padding: 4px 0;
+    }
+    .hero-title
+    {
+        font-size: calc(24px * var(--font-scale, 1));
+        line-height: 1.3;
+    }
+    .category-scroll
+    {
+        margin-bottom: 4px;
+    }
+    .feed-heading
+    {
+        margin-bottom: 4px;
+    }
+    .feed-heading .all-catalog-link
+    {
+        display: none;
+    }
+    .search-row
+    {
+        gap: 6px;
+    }
+    .search-button
+    {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+}

@@ -1,0 +1,132 @@
+.verification-intro
+{
+    margin: 8px 0 24px;
+}
+.verification-title
+{
+    display: block;
+    font-size: calc(26px * var(--font-scale, 1));
+    line-height: 1.35;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+.verification-intro .muted
+{
+    display: block;
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+.verification-status
+{
+    padding: 24px 20px;
+}
+.status-icon
+{
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+    display: block;
+}
+.verification-status .section-title
+{
+    margin-bottom: 8px;
+}
+.verification-status .muted
+{
+    display: block;
+}
+.verification-status .primary
+{
+    margin-top: 24px;
+}
+.status-success
+{
+    color: var(--success);
+}
+.verification-rejection
+{
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+.verification-rejection image
+{
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+.rejection-title
+{
+    display: block;
+    font-size: calc(16px * var(--font-scale, 1));
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--danger);
+}
+.verification-rejection .danger
+{
+    display: block;
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+.verification-form .form-group
+{
+    margin-top: 20px;
+}
+.verification-picker
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.verification-picker image
+{
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transform: rotate(-90deg);
+}
+.proof-grid
+{
+    margin-top: 16px;
+}
+.proof-grid .photo-add
+{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: calc(12px * var(--font-scale, 1));
+}
+.proof-grid .photo-add image
+{
+    width: 24px;
+    height: 24px;
+}
+.field-invalid
+{
+    border-color: var(--danger);
+}
+.field-error
+{
+    display: block;
+    color: var(--danger);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.55;
+    margin: 8px 0;
+}
+.upload-feedback
+{
+    margin-top: 12px;
+}
+.privacy-link
+{
+    margin-top: 16px;
+}

@@ -1,0 +1,11 @@
+<view class="shell-header">
+    <view style="height:{{top}}px"></view>
+    <view class="nav" style="height:{{navHeight}}px;padding-right:{{capsuleSpace}}px">
+        <button wx:if="{{back}}" class="back" bindtap="goBack" aria-label="返回上一页"><image class="back-icon" src="/assets/icons/arrow-left.png" mode="aspectFit"></image></button>
+        <view class="nav-main"><text class="nav-title">{{title}}</text><text wx:if="{{subtitle}}" class="nav-subtitle">{{subtitle}}</text></view>
+    </view>
+    <view wx:if="{{demo}}" class="demo-strip"><image class="demo-icon" src="/assets/icons/warning-circle.png" mode="aspectFit"></image><text>本地演示，不发生真实交易</text></view>
+</view>
+<view style="height:{{top + navHeight}}px"></view>
+<view wx:if="{{demo}}" class="demo-spacer"></view>
+<view class="shell-body" style="--font-scale:{{fontScale}}"><slot></slot></view>

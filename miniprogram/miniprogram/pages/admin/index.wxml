@@ -1,0 +1,135 @@
+<page-shell title="负责人后台" back="{{true}}">
+    <view class="container admin-page"><empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <view wx:elif="{{!adminAllowed}}" class="admin-locked">
+            <view class="lock-icon"><image src="/assets/icons/shield-check.png" mode="aspectFit"></image></view>
+            <text class="lock-title">仅负责人可进入</text>
+            <text class="lock-phone">绑定手机号 {{ownerPhoneMasked}}</text>
+            <text class="lock-reason">{{accessReason || '请使用负责人微信与已绑定手机号授权，核验通过后才能管理设备与订单。'}}</text>
+            <view class="lock-policy"><text>后台权限由平台核验</text><text>输入手机号、普通登录或切换本地身份都不能解锁。</text></view>
+            <button wx:if="{{!isDemo}}" class="primary" bindtap="loginOwner">负责人微信授权</button>
+            <button class="secondary lock-retry" bindtap="loadData">重新核验</button>
+        </view>
+        <block wx:else>
+            <view class="admin-heading"><text class="admin-title">管理工作台</text><text class="admin-subtitle">设备与待办，按任务处理</text></view>
+            <view class="admin-counts">
+                <view><text>{{counts.verifications === undefined ? '待更新' : counts.verifications}}</text><text>待认证</text></view>
+                <view><text>{{counts.items === undefined ? '待更新' : counts.items}}</text><text>待上架</text></view>
+                <view><text>{{counts.orders === undefined ? '待更新' : counts.orders}}</text><text>履约订单</text></view>
+                <view><text>{{counts.tickets === undefined ? '待更新' : counts.tickets}}</text><text>服务工单</text></view>
+            </view>
+            <scroll-view scroll-x enhanced show-scrollbar="{{false}}">
+                <view class="chips admin-sections" role="tablist" aria-label="后台管理分区"><button wx:for="{{sections}}" wx:key="id" class="chip {{section === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="changeSection" role="tab" aria-selected="{{section === item.id}}">{{item.label}}</button></view>
+            </scroll-view>
+            <view wx:if="{{section === 'devices'}}">
+                <view class="device-toolbar"><view><text class="section-title">设备目录</text><text class="help">日租、周租、押金与出租状态</text></view><button class="secondary catalog-sync" bindtap="syncOwnerCatalog" disabled="{{busy}}" loading="{{busy}}">同步负责人设备</button></view>
+                <view wx:for="{{allItems}}" wx:key="id" class="panel managed-device">
+                    <view class="row"><image wx:if="{{!item.imagePending}}" class="order-image" src="{{item.image}}" mode="aspectFit" aria-label="{{item.title}}设备照片"></image><view wx:else class="admin-device-placeholder"><image src="/assets/icons/camera.png" mode="aspectFit"></image><text>实拍待补充</text></view><view class="grow"><text class="strong device-title">{{item.title}}</text><view class="managed-device-meta"><text class="badge">{{item.statusLabel}}</text><text class="muted small">{{item.category}}</text></view></view></view>
+                    <view class="device-prices"><view><text>日租</text><text>¥{{item.rentText}}</text></view><view><text>周租 / 7天</text><text>{{item.weeklyRentText !== '' ? '¥' + item.weeklyRentText : '未设置'}}</text></view><view><text>押金</text><text>{{item.depositConfigured ? (item.depositCents ? '¥' + item.depositText : '免押金') : '待设置'}}</text></view></view>
+
+                    <text wx:if="{{item.reviewReason}}" class="help">审核意见：{{item.reviewReason}}</text>
+                    <view wx:if="{{item.canManage}}" class="action-row"><button class="secondary" data-id="{{item.id}}" bindtap="editItem">编辑资料与档期</button><button wx:if="{{item.status === 'approved'}}" class="secondary" data-id="{{item.id}}" data-status="paused" bindtap="setDeviceStatus" disabled="{{busy}}">暂停出租</button><button wx:elif="{{item.status === 'paused'}}" class="primary" data-id="{{item.id}}" data-status="approved" bindtap="setDeviceStatus" disabled="{{busy}}">恢复出租</button></view>
+                </view>
+                <empty-state wx:if="{{!allItems.length}}" title="暂无设备记录" description="同步已确定的负责人设备，或提交设备资料后在这里管理。"></empty-state>
+            </view>
+            <view wx:if="{{section === 'review'}}"><empty-state wx:if="{{!canReview}}" title="暂无审核权限" description="请由审核岗位处理认证和设备审核。"></empty-state>
+                <block wx:else>
+                    <view class="form-group"><text class="form-label">审核说明</text><input class="field" value="{{reviewReason}}" data-field="reviewReason" bindinput="bindField" maxlength="500" placeholder="退回时请明确需要补充的资料" aria-label="审核说明" /></view><text class="section-title">校内认证</text>
+                    <view wx:for="{{verifications}}" wx:key="id" class="panel">
+                        <view class="row-between"><text class="strong">{{item.realName}}</text><text class="badge">{{item.identityLabel}}</text></view><text class="help">{{item.userId}} · {{item.timeLabel}}</text><text wx:if="{{item.ageBand === 'minor'}}" class="danger small">未成年申请：须核验监护或代理安排</text>
+                        <view class="photo-grid review-photos">
+                            <image wx:for="{{item.proofFiles}}" wx:for-item="file" wx:for-index="fileIndex" wx:key="*this" class="photo-thumb" src="{{file}}" mode="aspectFill" data-files="{{item.proofFiles}}" data-index="{{fileIndex}}" bindtap="previewImages"></image>
+                        </view>
+                        <view class="action-row"><button class="secondary" data-kind="verification" data-id="{{item.userId}}" data-approved="{{false}}" bindtap="review" disabled="{{busy}}">退回补充</button><button class="primary" data-kind="verification" data-id="{{item.userId}}" data-approved="{{true}}" bindtap="review" disabled="{{busy}}">核验通过</button></view>
+                    </view><empty-state wx:if="{{!verifications.length}}" title="没有待审核的认证" description="新提交的校内认证会出现在这里。"></empty-state><text class="section-title">设备上架</text>
+                    <view wx:for="{{items}}" wx:key="id" class="panel">
+                        <view class="row">
+                            <image wx:if="{{!item.imagePending}}" class="order-image" src="{{item.image}}" mode="aspectFit" aria-label="{{item.title}}设备照片"></image><view wx:else class="admin-device-placeholder"><image src="/assets/icons/camera.png" mode="aspectFit"></image><text>实拍待补充</text></view>
+                            <view class="grow"><text class="strong">{{item.title}}</text><text class="help">{{item.category}} · {{item.model}}</text><text class="small">日租 ¥{{item.rentText}} · 押金 ¥{{item.depositText}}</text><text wx:if="{{item.weeklyRentText !== ''}}" class="help">周租 ¥{{item.weeklyRentText}} / 7天</text></view>
+                        </view><text class="review-description">{{item.description}}</text><text class="help">状态：{{item.condition}} · 配件：{{item.accessories}}</text><text class="help">已有损伤：{{item.existingDamage || '未填写'}}</text>
+                        <view class="photo-grid review-photos">
+                            <image wx:for="{{item.images}}" wx:for-item="file" wx:for-index="fileIndex" wx:key="*this" class="photo-thumb" src="{{file}}" mode="aspectFill" data-files="{{item.images}}" data-index="{{fileIndex}}" bindtap="previewImages"></image>
+                        </view>
+                        <view class="action-row"><button class="secondary" data-kind="item" data-id="{{item.id}}" data-approved="{{false}}" bindtap="review" disabled="{{busy}}">退回补充</button><button class="primary" data-kind="item" data-id="{{item.id}}" data-approved="{{true}}" bindtap="review" disabled="{{busy}}">审核上架</button></view>
+                    </view><empty-state wx:if="{{!items.length}}" title="没有待审核的设备" description="用户提交设备后，可在这里核验上架资料。"></empty-state>
+                </block>
+            </view>
+            <view wx:if="{{section === 'handoff'}}"><text class="help">核对本人、设备和配件后，再核销相应用途的单次凭证。</text>
+                <view wx:for="{{orders}}" wx:key="id" class="panel">
+                    <view class="row">
+                        <image class="order-image" src="{{item.itemImage}}" mode="aspectFill"></image>
+                        <view class="grow"><text class="strong">{{item.itemTitle}}</text><text class="help">{{item.statusLabel}}</text><text class="small">{{item.startLabel}} 至 {{item.endLabel}}</text></view>
+                    </view><text class="help">{{item.id}}</text>
+                    <view class="action-row"><button class="secondary" data-id="{{item.id}}" bindtap="openOrder">订单记录</button><button wx:if="{{canOperate}}" class="primary" data-id="{{item.id}}" bindtap="selectOrder">处理交接 / 验机</button></view>
+                </view><empty-state wx:if="{{!orders.length}}" title="暂时没有订单" description="租赁申请提交后，会出现在这里。"></empty-state>
+                <view wx:if="{{selectedOrder && canOperate}}" class="panel handoff-form"><text class="section-title">{{selectedOrder.itemTitle}}</text><text class="badge">{{selectedOrder.statusLabel}}</text><text class="help">当前处理：{{selectedOrder.id}}</text>
+                    <block wx:if="{{selectedOrder.status !== 'pendingInspection'}}">
+                        <view class="form-group"><text class="form-label">交接用途</text>
+                            <picker range="{{purposeOptions}}" range-key="label" value="{{purposeIndex}}" bindchange="choosePurpose">
+                                <view class="picker-field admin-picker"><text>{{purposeOptions[purposeIndex].label}}</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></view>
+                            </picker>
+                        </view>
+                        <view class="form-group"><text class="form-label">本人出示的凭证</text><input class="field" value="{{credentialCode}}" data-field="credentialCode" bindinput="bindField" placeholder="输入对应角色与用途的凭证" aria-label="交接凭证" /></view><checkbox-group bindchange="changeChecklist"><label class="check-line">
+                                <checkbox value="accessories" checked="{{checked[0] === 'accessories' || checked[1] === 'accessories'}}" color="#202124" /><text>已核对设备及全部配件</text>
+                            </label><label class="check-line">
+                                <checkbox value="condition" checked="{{checked[0] === 'condition' || checked[1] === 'condition'}}" color="#202124" /><text>已核对外观、功能及已有损伤</text>
+                            </label></checkbox-group>
+                    </block>
+                    <block wx:else>
+                        <view class="form-group"><text class="form-label">归还验收结果</text>
+                            <picker range="{{inspectionResults}}" value="{{inspectionIndex}}" bindchange="chooseInspection">
+                                <view class="picker-field admin-picker"><text>{{inspectionResults[inspectionIndex]}}</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></view>
+                            </picker>
+                        </view>
+                        <view wx:if="{{inspectionIndex === 1}}" class="form-group"><text class="form-label">有证据支持的争议押金（元）</text><input class="field" type="digit" value="{{disputedAmount}}" data-field="disputedAmount" bindinput="bindField" placeholder="不超过订单押金" aria-label="争议押金" /></view>
+                    </block>
+                    <view class="form-group"><text class="form-label">{{selectedOrder.status === 'pendingInspection' ? '验机记录' : '交接记录'}}</text><textarea class="textarea" value="{{notes}}" data-field="notes" bindinput="bindField" maxlength="2000" placeholder="填写核验结果、配件和设备状态" aria-label="交接或验机记录"></textarea></view><text class="form-label">现场照片</text>
+                    <view class="photo-grid">
+                        <image wx:for="{{proofFiles}}" wx:key="*this" class="photo-thumb" src="{{item}}" mode="aspectFill" data-files="{{proofFiles}}" data-index="{{index}}" bindtap="previewImages"></image><button wx:if="{{6 > proofFiles.length}}" class="photo-add" bindtap="chooseEvidence" disabled="{{busy}}" aria-label="添加现场照片"><image src="/assets/icons/plus.png" mode="aspectFit"></image><text>添加照片</text></button>
+                    </view><button wx:if="{{selectedOrder.status === 'pendingInspection'}}" class="primary submit-action" bindtap="submitInspection" loading="{{busy}}" disabled="{{busy}}">保存归还验收</button><button wx:else class="primary submit-action" bindtap="submitHandoff" loading="{{busy}}" disabled="{{busy}}">核销凭证并确认交接</button>
+                </view>
+            </view>
+            <view wx:if="{{section === 'support'}}"><empty-state wx:if="{{!canSupport}}" title="暂无工单权限" description="请由平台客服处理服务工单。"></empty-state>
+                <block wx:else><button wx:for="{{tickets}}" wx:key="id" class="panel ticket-row" data-id="{{item.id}}" bindtap="openTicket">
+                        <view class="row-between"><text class="strong">{{item.type}}</text><text class="badge">{{item.statusLabel}}</text></view><text class="ticket-summary">{{item.summary}}</text><view class="ticket-foot"><text class="help">{{item.id}}</text><image src="/assets/icons/arrow-right.png" mode="aspectFit"></image></view>
+                    </button><empty-state wx:if="{{!tickets.length}}" title="暂时没有工单" description="咨询、履约问题与争议会集中到这里。"></empty-state></block>
+            </view>
+            <view wx:if="{{section === 'funds'}}"><empty-state wx:if="{{!canFinance}}" title="暂无资金处理权限" description="请由财务岗位核对并处理资金。"></empty-state>
+                <block wx:else><view class="fund-notice"><image src="/assets/icons/receipt.png" mode="aspectFit"></image><text>按原订单费率核算，系统会校验退款条件、无争议金额及重复处理记录。发起处理不代表资金已到账。</text></view>
+                    <view wx:for="{{orders}}" wx:key="id" class="panel">
+                        <view class="row-between"><text class="strong">{{item.itemTitle}}</text><text class="badge">{{item.statusLabel}}</text></view><text class="help">{{item.id}}</text>
+                        <view class="fund-line"><view><text class="fund-label">可退押金</text><text class="fund-status">{{item.depositStatus === 'refunded' ? '已退款' : (item.depositStatus === 'partiallyRefunded' ? '已部分退款' : (item.depositStatus === 'refunding' ? '退款处理中' : (item.depositStatus === 'pendingRefund' ? '待退款' : (item.depositStatus === 'disputed' ? '争议处理中' : (item.depositStatus === 'notRequired' ? '无需处理' : (item.depositStatus === 'pending' ? '待处理' : item.depositStatus))))))}}</text></view><text class="fund-amount">¥{{item.depositText}}</text></view>
+                        <view class="fund-line"><view><text class="fund-label">出租人应收</text><text class="fund-status">{{item.settlementStatus === 'settled' ? '已结算' : (item.settlementStatus === 'pendingSettlement' ? '待结算' : (item.settlementStatus === 'pendingEligibility' ? '等待验收' : (item.settlementStatus === 'notEligible' ? '尚未进入结算' : (item.settlementStatus === 'processing' ? '处理中' : (item.settlementStatus === 'failed' ? '处理失败' : (item.settlementStatus === 'succeeded' ? '已完成' : item.settlementStatus))))))}}</text></view><text class="fund-amount">¥{{item.ownerReceivableText}}</text></view>
+                        <view class="action-row"><button class="secondary" data-id="{{item.id}}" data-kind="depositRefund" bindtap="processFunds" disabled="{{busy}}">退无争议押金</button><button class="secondary" data-id="{{item.id}}" data-kind="rentRefund" bindtap="processFunds" disabled="{{busy}}">租金退款</button><button class="primary" data-id="{{item.id}}" data-kind="settlement" bindtap="processFunds" disabled="{{busy}}">出租人结算</button></view>
+                    </view><text wx:if="{{finance.length}}" class="section-title">渠道操作记录</text>
+                    <view wx:for="{{finance}}" wx:key="id" class="finance-row"><view class="finance-heading"><text>{{item.kind}}</text><text class="finance-amount">¥{{item.amountText}}</text></view><text class="muted small">{{item.status}}</text><text class="muted small">{{item.timeLabel}}</text></view><empty-state wx:if="{{!orders.length}}" title="暂无资金订单" description="已付款订单的退款与结算将在这里处理。"></empty-state>
+                </block>
+            </view>
+            <view wx:if="{{section === 'settings'}}"><empty-state wx:if="{{!canSettings}}" title="暂无运营设置权限" description="请由管理员更新平台设置。"></empty-state>
+                <view wx:else class="panel"><text class="section-title">运营设置</text>
+                    <view class="setting-row">
+                        <view><text>接受新订单</text><text class="help">暂停后，已有订单仍可继续履约。</text></view>
+                        <switch checked="{{acceptingOrders}}" color="#202124" data-field="acceptingOrders" bindchange="changeSetting" />
+                    </view>
+                    <view class="setting-row">
+                        <view><text>开放优惠券</text><text class="help">须预先配置活动与平台补贴预算。</text></view>
+                        <switch checked="{{couponsEnabled}}" color="#202124" data-field="couponsEnabled" bindchange="changeSetting" />
+                    </view>
+                    <view class="form-group"><text class="form-label">平台公告（每行一条）</text><textarea class="textarea" value="{{announcementsText}}" data-field="announcementsText" bindinput="bindField" maxlength="2000" aria-label="平台公告"></textarea></view>
+                    <view class="row form-group">
+                        <view class="grow"><text class="form-label">服务开始</text>
+                            <picker mode="time" value="{{serviceStart}}" data-field="serviceStart" bindchange="bindField">
+                                <view class="picker-field">{{serviceStart}}</view>
+                            </picker>
+                        </view>
+                        <view class="grow"><text class="form-label">服务结束</text>
+                            <picker mode="time" value="{{serviceEnd}}" data-field="serviceEnd" bindchange="bindField">
+                                <view class="picker-field">{{serviceEnd}}</view>
+                            </picker>
+                        </view>
+                    </view>
+                    <view class="form-group"><text class="form-label">每15分钟最大交接数量</text><input class="field" type="number" value="{{capacity}}" data-field="capacity" bindinput="bindField" aria-label="每时段容量" /></view><button class="primary" bindtap="saveSettings" loading="{{busy}}" disabled="{{busy}}">保存设置</button>
+                </view>
+            </view>
+        </block>
+    </view>
+</page-shell>

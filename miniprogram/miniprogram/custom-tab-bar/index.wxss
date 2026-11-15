@@ -1,0 +1,62 @@
+@import "../styles/tokens.wxss";
+
+.tab-bar
+{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    padding: 6px 20px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+}
+.tab
+{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 0;
+    min-width: 0;
+    min-height: 56px;
+    margin: 0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+.tab::after
+{
+    border: 0;
+}
+.tab-icon-wrap
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 28px;
+    border-radius: 10px;
+}
+.tab-icon
+{
+    display: block;
+    width: 23px;
+    height: 23px;
+}
+.active
+{
+    color: var(--text);
+    font-weight: 600;
+}
+.active .tab-icon-wrap
+{
+    background: var(--brand);
+}

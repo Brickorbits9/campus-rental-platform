@@ -1,0 +1,19 @@
+<page-shell title="我的设备" back="{{true}}">
+    <view class="container my-items-page">
+        <view class="equipment-page-heading"><view><text class="equipment-page-title">把闲置安排好</text><text class="muted">资料、档期与审核进度</text></view><button class="primary mini-publish" bindtap="publish"><image src="/assets/icons/plus.png" mode="aspectFit"></image><text>发布设备</text></button></view>
+        <empty-state wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <view wx:elif="{{items.length}}">
+            <view wx:for="{{items}}" wx:key="id" class="panel equipment-card">
+                <view class="equipment-card-heading"><text class="badge equipment-status status-{{item.status}}">{{item.statusLabel}}</text></view>
+                <view class="equipment-summary">
+                    <view class="equipment-photo"><image wx:if="{{!item.photoPending}}" class="equipment-image" src="{{item.image}}" mode="aspectFit" aria-label="{{item.title}}设备照片"></image><view wx:else class="equipment-placeholder"><image src="/assets/icons/camera.png" mode="aspectFit"></image><text>设备实拍待补充</text></view></view>
+                    <view class="equipment-facts"><text class="equipment-title">{{item.title}}</text><text wx:if="{{item.model}}" class="muted equipment-model">{{item.model}}</text><view class="equipment-daily"><text class="equipment-currency">¥</text><text class="equipment-amount">{{item.rentText}}</text><text class="equipment-unit">/ 天</text></view><text wx:if="{{item.weeklyRentText !== ''}}" class="weekly-price">周租 ¥{{item.weeklyRentText}} / 7天</text><text class="equipment-deposit">{{item.depositConfigured ? (item.depositCents ? '可退押金 ¥' + item.depositText : '免押金') : '押金待设置'}}</text></view>
+                </view>
+                <text wx:if="{{item.statusDescription}}" class="help equipment-status-description">{{item.statusDescription}}</text>
+                <view wx:if="{{item.reviewReason}}" class="equipment-review"><text class="review-label">审核意见</text><text>{{item.reviewReason}}</text></view>
+                <view class="action-row equipment-actions"><button class="secondary" data-id="{{item.id}}" bindtap="edit" disabled="{{busy}}">编辑与档期</button><button wx:if="{{item.status === 'approved'}}" class="secondary" data-id="{{item.id}}" data-status="paused" bindtap="setStatus" disabled="{{busy}}">暂停出租</button><button wx:if="{{item.status === 'paused'}}" class="primary" data-id="{{item.id}}" data-status="approved" bindtap="setStatus" disabled="{{busy}}" loading="{{busy}}">恢复出租</button></view>
+            </view>
+        </view>
+        <empty-state wx:else title="还没有发布设备" description="拍几张照片、设好日租金和押金，就可以提交审核。"></empty-state>
+    </view>
+</page-shell>

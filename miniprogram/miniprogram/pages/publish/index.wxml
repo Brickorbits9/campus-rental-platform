@@ -1,0 +1,36 @@
+<page-shell title="{{itemId ? '编辑设备' : '我要出租'}}" back="{{true}}">
+    <view class="container publish-page">
+        <empty-state variant="form" wx:if="{{loading || error}}" loading="{{loading}}" error="{{error}}" bindretry="loadData"></empty-state>
+        <block wx:else>
+            <view class="publish-intro"><text class="publish-title">让闲置，派上用场。</text><text class="muted">如实填写设备资料，通过平台审核后上架。</text></view>
+            <view class="panel publish-section">
+                <view class="form-section-heading"><text class="section-title">设备照片</text><text class="muted photo-count">{{images.length}} / 9</text></view>
+                <text class="help">请拍摄外观、配件和已有损伤，不在图片中放入手机号、微信号或价格。</text>
+                <view class="photo-grid publish-photos"><view wx:for="{{images}}" wx:key="*this" class="photo-wrap"><image class="photo-thumb" src="{{item}}" mode="aspectFill" data-files="{{images}}" data-index="{{index}}" bindtap="previewImages" aria-label="预览设备照片"></image><button class="photo-remove" data-index="{{index}}" bindtap="removeImage" disabled="{{busy}}" aria-label="删除这张照片"><image src="/assets/icons/plus.png" mode="aspectFit"></image></button></view><button wx:if="{{images.length < 9}}" class="photo-add" bindtap="addImages" disabled="{{busy}}" loading="{{uploading}}" aria-label="添加设备照片"><image wx:if="{{!uploading}}" src="/assets/icons/camera.png" mode="aspectFit"></image><text>{{uploading ? '上传中' : '添加照片'}}</text></button></view>
+                <text wx:if="{{fieldErrors.images}}" class="field-error">{{fieldErrors.images}}</text><text wx:if="{{uploading}}" class="help">正在上传，请稍候。</text><view wx:if="{{uploadFailed}}" class="upload-feedback"><text class="field-error">照片未上传成功，请重试。</text><button class="text-button" bindtap="addImages" disabled="{{busy}}">重新上传</button></view>
+            </view>
+            <view class="panel publish-section">
+                <text class="section-title">设备资料</text>
+                <view class="form-group"><text class="form-label">设备名称</text><input class="field {{fieldErrors.title ? 'field-invalid' : ''}}" maxlength="50" placeholder="填写设备的完整名称" value="{{title}}" data-field="title" bindinput="bindField" aria-label="设备名称" /><text wx:if="{{fieldErrors.title}}" class="field-error">{{fieldErrors.title}}</text></view>
+                <view class="form-group"><text class="form-label">设备分类</text><input class="field" placeholder="可自定义分类" value="{{category}}" data-field="category" bindinput="bindField" aria-label="设备分类" /></view>
+                <view class="form-group"><text class="form-label">品牌与型号</text><input class="field" placeholder="填写准确型号" value="{{model}}" data-field="model" bindinput="bindField" aria-label="品牌与型号" /></view>
+                <view class="form-group"><text class="form-label">设备说明</text><textarea class="textarea" maxlength="1000" placeholder="适用场景、使用要求及注意事项" value="{{description}}" data-field="description" bindinput="bindField" aria-label="设备说明"></textarea></view>
+                <view class="form-group"><text class="form-label">功能和外观状态</text><input class="field" placeholder="如功能正常、外观有轻微使用痕迹" value="{{condition}}" data-field="condition" bindinput="bindField" aria-label="功能和外观状态" /></view>
+                <view class="form-group"><text class="form-label">随附配件</text><input class="field" placeholder="逐项列明镜头、电池、充电器等" value="{{accessories}}" data-field="accessories" bindinput="bindField" aria-label="随附配件" /></view>
+                <view class="form-group"><text class="form-label">已有损伤</text><textarea class="textarea" maxlength="500" placeholder="如无旧伤请填“无”，请如实描述并配图" value="{{existingDamage}}" data-field="existingDamage" bindinput="bindField" aria-label="已有损伤"></textarea></view>
+            </view>
+            <view class="panel publish-section">
+                <text class="section-title">租金与押金</text>
+                <view class="form-group"><text class="form-label">每日租金（元）</text><input class="field {{fieldErrors.dailyRent ? 'field-invalid' : ''}}" type="digit" placeholder="连续24小时的租金" value="{{dailyRent}}" data-field="dailyRent" bindinput="bindField" aria-label="每日租金，元" /><text wx:if="{{fieldErrors.dailyRent}}" class="field-error">{{fieldErrors.dailyRent}}</text><text class="help">订单租金不超过100元，双方各收10%；超过100元，双方各收5%。</text></view>
+                <view class="form-group"><text class="form-label">每周租金（元，选填）</text><input class="field {{fieldErrors.weeklyRent ? 'field-invalid' : ''}}" type="digit" placeholder="连续7天的租金，留空则仅按日计费" value="{{weeklyRent}}" data-field="weeklyRent" bindinput="bindField" aria-label="每周租金，元，选填" /><text wx:if="{{fieldErrors.weeklyRent}}" class="field-error">{{fieldErrors.weeklyRent}}</text><text class="help">{{weeklyPricingMode === 'fullWeeks' ? '每满7天按周租，剩余天数按日租。' : '自动选择日租与周租的更低组合；租期不变。'}}</text></view>
+                <view class="form-group"><text class="form-label">押金设置</text><radio-group class="deposit-options" bindchange="chooseDeposit"><label><radio value="free" checked="{{depositMode === 'free'}}" color="#202124" /><text>免押金</text></label><label><radio value="custom" checked="{{depositMode === 'custom'}}" color="#202124" /><text>自行设定金额</text></label></radio-group><input wx:if="{{depositMode === 'custom'}}" class="field {{fieldErrors.depositAmount ? 'field-invalid' : ''}}" type="digit" placeholder="最高不超过一天租金" value="{{depositAmount}}" data-field="depositAmount" bindinput="bindField" aria-label="可退押金，元" /><text wx:if="{{fieldErrors.depositAmount}}" class="field-error">{{fieldErrors.depositAmount}}</text><text class="help">押金由你自行决定，多日租赁也不提高上限；押金不计佣金。</text></view>
+            </view>
+            <view class="panel publish-section">
+                <text class="section-title">出租档期</text>
+                <view class="form-group"><text class="form-label">暂不出租的日期</text><view class="date-control"><picker mode="date" value="{{blockedDate}}" bindchange="chooseBlockedDate" disabled="{{busy}}"><view class="picker-field blocked-picker"><text>{{blockedDate}}</text><image src="/assets/icons/calendar-blank.png" mode="aspectFit"></image></view></picker><button class="secondary date-add" bindtap="addBlockedDate" disabled="{{busy}}">添加</button></view><view class="blocked-list"><button wx:for="{{unavailable}}" wx:key="startAt" class="blocked-date" data-index="{{index}}" bindtap="removeBlockedDate" disabled="{{busy}}" aria-label="移除不可租日期{{item.label}}"><text>{{item.label}}</text><image src="/assets/icons/plus.png" mode="aspectFit"></image></button></view><text wx:if="{{!unavailable.length}}" class="help">尚未设置不可租日期。</text></view>
+            </view>
+            <checkbox-group bindchange="changeOwnership"><label class="check-line"><checkbox value="yes" checked="{{ownership}}" color="#202124" /><text>我拥有设备或已取得出租授权，资料真实，同意平台审核和交接规则。</text></label></checkbox-group><text wx:if="{{fieldErrors.ownership}}" class="field-error">{{fieldErrors.ownership}}</text>
+            <view class="action-row publish-actions"><button class="secondary" data-submit="{{false}}" bindtap="save" disabled="{{busy}}">保存草稿</button><button class="primary" data-submit="{{true}}" bindtap="save" loading="{{busy && !uploading}}" disabled="{{busy}}">{{uploading ? '照片上传中' : '提交审核'}}</button></view>
+        </block>
+    </view>
+</page-shell>

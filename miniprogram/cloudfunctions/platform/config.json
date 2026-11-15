@@ -1,0 +1,18 @@
+{
+    "permissions":
+    {
+        "openapi":
+        [
+            "phonenumber.getPhoneNumber",
+            "subscribeMessage.send"
+        ]
+    },
+    "triggers":
+    [
+        {
+            "name": "maintenance",
+            "type": "timer",
+            "config": "0 */5 * * * * *"
+        }
+    ]
+}

@@ -1,0 +1,150 @@
+.account-intro
+{
+    margin: 8px 0 24px;
+}
+.account-title
+{
+    display: block;
+    font-size: calc(26px * var(--font-scale, 1));
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+.account-intro .muted
+{
+    display: block;
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.6;
+}
+.avatar-button
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 80px;
+    padding: 12px 0;
+    width: 100%;
+    margin: 4px 0 12px;
+    background: transparent;
+    text-align: left;
+    color: var(--text);
+}
+.account-avatar
+{
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.account-avatar-placeholder
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fill);
+}
+.account-avatar-placeholder image
+{
+    width: 32px;
+    height: 32px;
+}
+.avatar-copy
+{
+    flex: 1;
+    min-width: 0;
+}
+.avatar-copy text
+{
+    display: block;
+    font-size: calc(16px * var(--font-scale, 1));
+    font-weight: 500;
+    line-height: 1.5;
+}
+.avatar-copy .muted
+{
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 400;
+    margin-top: 4px;
+}
+.account-row-arrow
+{
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+.account-identity
+{
+    padding: 4px 0 20px;
+}
+.account-info-row
+{
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 12px 0;
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.55;
+    color: var(--text);
+}
+.account-info-row text:last-child
+{
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+.account-mode
+{
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.55;
+}
+.account-mode image
+{
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+.account-menu-row
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.5;
+    color: var(--text);
+    background: transparent;
+    text-align: left;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+.account-menu-row:last-child
+{
+    border-bottom: 0;
+}
+.account-menu-row text
+{
+    flex: 1;
+    min-width: 0;
+}
+.export-status
+{
+    padding: 8px 0;
+    color: var(--success);
+}
+.logout-button
+{
+    margin-top: 24px;
+}
+.delete-account
+{
+    margin-top: 12px;
+    min-height: 48px;
+}

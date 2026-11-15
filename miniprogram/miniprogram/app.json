@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/catalog/index",
+    "pages/profile/index",
+    "pages/login/index",
+    "pages/verification/index",
+    "pages/detail/index",
+    "pages/publish/index",
+    "pages/orders/index",
+    "pages/order-detail/index",
+    "pages/my-items/index",
+    "pages/messages/index",
+    "pages/tickets/index",
+    "pages/ticket-detail/index",
+    "pages/rules/index",
+    "pages/coupons/index",
+    "pages/admin/index",
+    "pages/account/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F5F6F8",
+    "backgroundTextStyle": "dark",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#626872",
+    "selectedColor": "#202124",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/catalog/index",
+        "text": "租赁"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {}
+}

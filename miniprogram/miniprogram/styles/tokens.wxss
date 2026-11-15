@@ -1,0 +1,28 @@
+page, .design-tokens
+{
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --fill: #EFF1F4;
+    --text: #202124;
+    --muted: #626872;
+    --brand: #FFE24A;
+    --brand-pressed: #F2D535;
+    --brand-soft: #FFF7CC;
+    --line: #E5E7EB;
+    --control-border: #838A95;
+    --success: #246B4E;
+    --warning: #8A5B00;
+    --danger: #B42332;
+    --success-soft: #EAF4EE;
+    --warning-soft: #FFF4DB;
+    --danger-soft: #FCEDEF;
+    --dark-bg: #111315;
+    --dark-surface: #1B1E22;
+    --dark-fill: #272C32;
+    --dark-text: #F4F5F7;
+    --dark-muted: #B2B7C0;
+    --dark-line: #343941;
+    --dark-success: #87CFAC;
+    --dark-warning: #F3CF79;
+    --dark-danger: #FF9BA7;
+}

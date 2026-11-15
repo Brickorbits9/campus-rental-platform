@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "page-shell": "/components/page-shell/index",
+    "item-card": "/components/item-card/index",
+    "empty-state": "/components/empty-state/index"
+  },
+  "enablePullDownRefresh": true
+}
